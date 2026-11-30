@@ -138,6 +138,15 @@ as restricting availability on tablets, Chromebooks and XR devices.
 feature with `android:required="false"`, so the app stays portrait-only but remains
 installable everywhere. Keep it if you change orientation settings.
 
+iOS store builds are pinned to the `macos-tahoe-26.6-xcode-27.2` EAS image
+(`build.production.ios.image` in `eas.json`). From April 2027 App Store Connect
+rejects uploads not built with the iOS 27 SDK, and the SDK 57 default image ships
+Xcode 26.6. Apps built with Xcode 27 only launch on iOS 27 if they use the UIKit
+scene life cycle, so `expo-build-properties` also sets `ios.enableSceneSupport`
+(requires `expo` 57.0.23 or newer). Both can be dropped after upgrading to Expo
+SDK 58, whose default image and template already cover this. Check the
+"Spin up build environment" step of the build log to confirm the Xcode version.
+
 ---
 
 ## The schedule file
