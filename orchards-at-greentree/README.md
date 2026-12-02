@@ -68,11 +68,9 @@ image as `production`. The **iOS preview (Appetize)** GitHub workflow
 (`.github/workflows/ios-preview.yml`) builds it on EAS, uploads it to Appetize and
 posts the link on the pull request.
 
-To run it:
-
-- add the `ios-preview` label to a pull request that touches the app (it rebuilds
-  on each new push while the label is on, so remove the label when you're done), or
-- run it by hand from the repo's **Actions** tab and pick a branch.
+It runs automatically on every pull request that changes the app, and again on
+each new push to it. Pull requests that only change this README are skipped. You
+can also run it by hand from the repo's **Actions** tab and pick a branch.
 
 Each run uses one EAS iOS build and some Appetize minutes. The free Appetize plan
 allows 30 minutes a month in sessions of up to 3 minutes, which is enough to check
@@ -87,8 +85,7 @@ One-time setup:
    gh secret set EXPO_TOKEN
    gh secret set APPETIZE_API_TOKEN
    ```
-2. Create the label: `gh label create ios-preview --description "Build an iOS preview on Appetize"`.
-3. After the first run, the job summary prints the new Appetize app's public key.
+2. After the first run, the job summary prints the new Appetize app's public key.
    Save it so later runs update the same app (and keep the same link) instead of
    creating a new one each time:
    ```bash
