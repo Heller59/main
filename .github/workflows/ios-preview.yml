@@ -78,7 +78,7 @@ jobs:
         env:
           APPETIZE_API_TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
           APPETIZE_PUBLIC_KEY: ${{ vars.APPETIZE_PUBLIC_KEY }}
-          NOTE: ${{ github.event.pull_request.number && format('PR #{0}', github.event.pull_request.number) || github.ref_name }} @ ${{ github.sha }}
+          NOTE: "${{ github.event.pull_request.number && format('PR #{0}', github.event.pull_request.number) || github.ref_name }} @ ${{ github.sha }}"
         run: |
           endpoint=https://api.appetize.io/v1/apps
           if [ -n "$APPETIZE_PUBLIC_KEY" ]; then endpoint="$endpoint/$APPETIZE_PUBLIC_KEY"; fi
