@@ -1,0 +1,123 @@
+# Builds an iOS Simulator version of the phone app on EAS and uploads it to
+# Appetize, so the app can be tried in a browser without a Mac or an iPhone.
+#
+# Opt-in, because every run uses an EAS iOS build and Appetize minutes:
+#   - add the "ios-preview" label to a pull request (it rebuilds on each new
+#     push while the label is on; remove the label to stop), or
+#   - run it by hand from the Actions tab and pick a branch.
+#
+# Needs repo secrets EXPO_TOKEN and APPETIZE_API_TOKEN. Set the repo variable
+# APPETIZE_PUBLIC_KEY to reuse one Appetize app (and one link) for every run;
+# without it each run creates a new app. See orchards-at-greentree/README.md.
+
+name: iOS preview (Appetize)
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+    paths:
+      - 'orchards-at-greentree/**'
+      - '.github/workflows/ios-preview.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'ios-preview') ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'ios-preview'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: orchards-at-greentree
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: orchards-at-greentree/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      - name: Build iOS Simulator app on EAS
+        id: build
+        run: |
+          eas build --platform ios --profile simulator --non-interactive --wait --json > build.json
+          echo "url=$(jq -r '.[0].artifacts.buildUrl' build.json)" >> "$GITHUB_OUTPUT"
+          echo "page=https://expo.dev/accounts/$(jq -r '.expo.owner' app.json)/projects/$(jq -r '.expo.slug' app.json)/builds/$(jq -r '.[0].id' build.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Repackage as .zip for Appetize
+        env:
+          BUILD_URL: ${{ steps.build.outputs.url }}
+        run: |
+          curl -sSfL "$BUILD_URL" -o app.tar.gz
+          mkdir app
+          tar -xzf app.tar.gz -C app
+          appdir=$(find app -maxdepth 3 -type d -name '*.app' | head -n 1)
+          if [ -z "$appdir" ]; then echo "No .app found in the EAS artifact"; exit 1; fi
+          (cd "$(dirname "$appdir")" && zip -qry "$GITHUB_WORKSPACE/orchards-at-greentree/app.zip" "$(basename "$appdir")")
+
+      - name: Upload to Appetize
+        id: appetize
+        env:
+          APPETIZE_API_TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
+          APPETIZE_PUBLIC_KEY: ${{ vars.APPETIZE_PUBLIC_KEY }}
+          NOTE: "${{ github.event.pull_request.number && format('PR #{0}', github.event.pull_request.number) || github.ref_name }} @ ${{ github.sha }}"
+        run: |
+          endpoint=https://api.appetize.io/v1/apps
+          if [ -n "$APPETIZE_PUBLIC_KEY" ]; then endpoint="$endpoint/$APPETIZE_PUBLIC_KEY"; fi
+          curl -sS --fail-with-body "$endpoint" \
+            -H "X-API-KEY: $APPETIZE_API_TOKEN" \
+            -F "file=@app.zip" \
+            -F "platform=ios" \
+            --form-string "note=$NOTE" > appetize.json \
+            || { echo "Appetize rejected the upload:"; cat appetize.json; echo; exit 1; }
+          key=$(jq -r '.publicKey' appetize.json)
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "url=https://appetize.io/app/$key" >> "$GITHUB_OUTPUT"
+
+      - name: Write summary
+        env:
+          APP_URL: ${{ steps.appetize.outputs.url }}
+          APP_KEY: ${{ steps.appetize.outputs.key }}
+          BUILD_PAGE: ${{ steps.build.outputs.page }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HAS_KEY: ${{ vars.APPETIZE_PUBLIC_KEY != '' }}
+        run: |
+          {
+            echo "### iOS preview"
+            echo
+            echo "Try it in the browser: $APP_URL"
+            echo
+            echo "Commit \`${SHA:0:7}\`. EAS build: $BUILD_PAGE"
+            echo
+            echo "Pick an iOS 27 device in the Appetize player to test the scene life cycle. Free sessions stop after 3 minutes."
+            if [ "$HAS_KEY" != "true" ]; then
+              echo
+              echo "To reuse this Appetize app on later runs: \`gh variable set APPETIZE_PUBLIC_KEY --body $APP_KEY\`"
+            fi
+          } > summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --body-file summary.md --edit-last --create-if-none
