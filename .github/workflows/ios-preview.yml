@@ -86,7 +86,8 @@ jobs:
             -H "X-API-KEY: $APPETIZE_API_TOKEN" \
             -F "file=@app.zip" \
             -F "platform=ios" \
-            --form-string "note=$NOTE" > appetize.json
+            --form-string "note=$NOTE" > appetize.json \
+            || { echo "Appetize rejected the upload:"; cat appetize.json; echo; exit 1; }
           key=$(jq -r '.publicKey' appetize.json)
           echo "key=$key" >> "$GITHUB_OUTPUT"
           echo "url=https://appetize.io/app/$key" >> "$GITHUB_OUTPUT"
