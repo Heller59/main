@@ -11,6 +11,12 @@
       },
       "autoIncrement": true
     },
+    "simulator": {
+      "ios": {
+        "simulator": true,
+        "image": "macos-tahoe-26.6-xcode-27.2"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "ios": {

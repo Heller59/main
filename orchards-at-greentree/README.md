@@ -59,6 +59,45 @@ opens. Toggling **Settings → Collection reminders** off and back on re-request
 permission and reschedules the queue, which is the quickest way to confirm it's
 wired up.
 
+### Trying iOS builds in the browser (Appetize)
+
+Without a Mac or an iPhone, you can still run the iOS app in Apple's Simulator
+through [Appetize](https://appetize.io), which streams it to a browser. The
+`simulator` profile in `eas.json` builds a Simulator `.app` with the same Xcode
+image as `production`. The **iOS preview (Appetize)** GitHub workflow
+(`.github/workflows/ios-preview.yml`) builds it on EAS, uploads it to Appetize and
+posts the link on the pull request.
+
+To run it:
+
+- add the `ios-preview` label to a pull request that touches the app (it rebuilds
+  on each new push while the label is on, so remove the label when you're done), or
+- run it by hand from the repo's **Actions** tab and pick a branch.
+
+Each run uses one EAS iOS build and some Appetize minutes. The free Appetize plan
+allows 30 minutes a month in sessions of up to 3 minutes, which is enough to check
+that the app launches on iOS 27 and to click through the screens. It doesn't
+replace a real iPhone for reminders. Use TestFlight testers for that.
+
+One-time setup:
+
+1. Create an access token at expo.dev (**Account settings → Access tokens**) and an
+   API token in Appetize (**Account → API token**), then store them as repo secrets:
+   ```bash
+   gh secret set EXPO_TOKEN
+   gh secret set APPETIZE_API_TOKEN
+   ```
+2. Create the label: `gh label create ios-preview --description "Build an iOS preview on Appetize"`.
+3. After the first run, the job summary prints the new Appetize app's public key.
+   Save it so later runs update the same app (and keep the same link) instead of
+   creating a new one each time:
+   ```bash
+   gh variable set APPETIZE_PUBLIC_KEY --body <publicKey>
+   ```
+
+To do the same by hand, run `eas build --platform ios --profile simulator`, then
+download the `.tar.gz`, unpack the `.app`, zip it and upload the zip on appetize.io.
+
 ---
 
 ## The yearly update
@@ -318,6 +357,7 @@ helpers rather than the `Date` constructor.
 | `npx expo-doctor` | Check `app.json` and dependencies against the current SDK |
 | `eas build --platform all --profile production` | Store builds (`.aab` + iOS) |
 | `eas build --platform android --profile apk` | Sideloadable Android test APK |
+| `eas build --platform ios --profile simulator` | iOS Simulator build (for Appetize) |
 | `eas submit --platform all` | Upload the latest builds to the stores |
 
 Add new dependencies with `npx expo install <package>` rather than `npm install`,

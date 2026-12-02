@@ -130,6 +130,7 @@ npx expo-doctor              # config/dependency health check; keep it at all ch
 
 eas build --platform all --profile production   # store builds (.aab / iOS store)
 eas build --platform android --profile apk      # sideloadable test APK
+eas build --platform ios --profile simulator    # iOS Simulator .app (Appetize previews)
 eas submit --platform all                       # uses submit.production (ascAppId set for iOS)
 ```
 
@@ -159,7 +160,7 @@ Scheduled notifications don't reliably fire in Expo Go. Test reminders in a dev 
   - `ITSAppUsesNonExemptEncryption: false`: the export compliance declaration.
   - R8 minify/shrink via `expo-build-properties`: Google Play requires it from Feb 2027.
   - `promptToConfigurePushNotifications: false` in `eas.json`.
-  - `build.production.ios.image: "macos-tahoe-26.6-xcode-27.2"` in `eas.json` plus `ios.enableSceneSupport: true` in `expo-build-properties`: App Store Connect requires the iOS 27 SDK from April 2027, and Xcode 27 builds only launch on iOS 27 with the scene life cycle. Remove both after moving to Expo SDK 58.
+  - `build.production.ios.image` and `build.simulator.ios.image` (`"macos-tahoe-26.6-xcode-27.2"`) in `eas.json` plus `ios.enableSceneSupport: true` in `expo-build-properties`: App Store Connect requires the iOS 27 SDK from April 2027, and Xcode 27 builds only launch on iOS 27 with the scene life cycle. Remove both after moving to Expo SDK 58.
   - `appVersionSource: "remote"` with `autoIncrement`: EAS manages build numbers.
 - If a release build crashes and a dev build doesn't, suspect R8 first: check `android/app/build/outputs/mapping/release/mapping.txt`, and add keep rules through `expo-build-properties`.
 - **Yearly update**:
