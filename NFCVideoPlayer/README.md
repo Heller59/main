@@ -2,7 +2,7 @@
 
 An Android kiosk app for an escape room. Players are handed NFC cards. When a
 card touches the reader, the tablet plays the video linked to that card, full
-screen, then goes back to a "Tap your card" screen.
+screen, then goes back to a "Tap your card" screen (text or a custom image).
 
 Built with Expo (SDK 58) / React Native, for a Samsung Galaxy Tab A8 mounted in
 a wall or prop box.
@@ -89,7 +89,14 @@ apart.
 
 ### Settings tab
 
-- The tap screen's title, subtitle, and the message for an unknown card.
+- **Tap screen**: what players see while the tablet waits for a card. Choose
+  **Show text** (a title and subtitle you can edit) or **Show an image**. For
+  an image, tap **Choose image** and pick a picture already on the tablet; the
+  app keeps its own copy. Make it 1920 × 1200 pixels, landscape, PNG or JPG
+  (the Tab A8's screen size). **Show whole image** adds black bars if the
+  shape doesn't match the screen; **Fill screen** crops the edges instead. If
+  image mode is on but no image is chosen, the text is shown.
+- The message for a card that isn't set up (always shown as text).
 - What happens when a card is tapped while a video is playing: switch to the
   new video (default), or ignore taps until the video ends.
 - Change the staff PIN.
@@ -141,6 +148,7 @@ through `app.json` and config plugins.
 | `src/components/PinPad.tsx` | PIN entry for the staff screen. |
 | `src/lib/config.ts` | Saved settings, cards and video list (AsyncStorage key `nfcvideos.config.v1`). |
 | `src/lib/videos.ts` | Importing, locating and deleting video files in app storage. |
+| `src/lib/images.ts` | Importing and deleting the tap screen image in app storage. |
 | `src/theme.ts` | Colors and spacing tokens. |
 
 Card IDs are normalized (spaces, colons and dashes removed, uppercased) before

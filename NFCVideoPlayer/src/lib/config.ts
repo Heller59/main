@@ -17,8 +17,18 @@ export type CardLink = {
 
 export type TapWhilePlaying = 'switch' | 'ignore';
 
+/** What the tap screen shows while waiting for a card. */
+export type IdleDisplay = 'text' | 'image';
+
+/** contain: show the whole image (may letterbox). cover: fill the screen (may crop). */
+export type ImageFit = 'contain' | 'cover';
+
 export type AppConfig = {
   pin: string;
+  idleDisplay: IdleDisplay;
+  /** File name inside the app's images folder (see images.ts), or null if none chosen. */
+  idleImageFileName: string | null;
+  idleImageFit: ImageFit;
   idleTitle: string;
   idleSubtitle: string;
   unknownCardMessage: string;
@@ -31,6 +41,9 @@ export const DEFAULT_PIN = '1234';
 
 export const defaultConfig: AppConfig = {
   pin: DEFAULT_PIN,
+  idleDisplay: 'text',
+  idleImageFileName: null,
+  idleImageFit: 'contain',
   idleTitle: 'Tap your card',
   idleSubtitle: 'Hold your card against the reader',
   unknownCardMessage: 'This card is not recognized',

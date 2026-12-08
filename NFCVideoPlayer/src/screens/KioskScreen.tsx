@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 
 import { CardReaderInput } from '../components/CardReaderInput';
 import { PinPad } from '../components/PinPad';
 import { useConfig } from '../lib/ConfigContext';
+import { imageExists, imageUri } from '../lib/images';
 import { videoExists, videoUri } from '../lib/videos';
 import { colors, spacing } from '../theme';
 
@@ -28,6 +29,15 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const modeRef = useRef<Mode>('idle');
   const lastScanRef = useRef({ uid: '', at: 0 });
   const messageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Image mode falls back to the text prompt if no image is chosen or the file is gone.
+  const idleImage = useMemo(
+    () =>
+      config.idleDisplay === 'image' && imageExists(config.idleImageFileName)
+        ? imageUri(config.idleImageFileName)
+        : null,
+    [config.idleDisplay, config.idleImageFileName],
+  );
 
   const player = useVideoPlayer(null, (p) => {
     p.loop = false;
@@ -102,14 +112,20 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         allowsPictureInPicture={false}
       />
 
-      {mode !== 'playing' && (
-        <View style={styles.overlay}>
-          {mode === 'idle' ? (
-            <IdlePrompt title={config.idleTitle} subtitle={config.idleSubtitle} />
-          ) : (
-            <Text style={styles.message}>{message}</Text>
-          )}
+      {mode === 'idle' && idleImage ? (
+        <View style={styles.imageOverlay}>
+          <Image source={{ uri: idleImage }} style={StyleSheet.absoluteFill} resizeMode={config.idleImageFit} />
         </View>
+      ) : (
+        mode !== 'playing' && (
+          <View style={styles.overlay}>
+            {mode === 'idle' ? (
+              <IdlePrompt title={config.idleTitle} subtitle={config.idleSubtitle} />
+            ) : (
+              <Text style={styles.message}>{message}</Text>
+            )}
+          </View>
+        )
       )}
 
       {/* Hidden staff entry: hold the top-left corner. */}
@@ -172,6 +188,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: spacing.xl,
   },
+  imageOverlay: { ...StyleSheet.absoluteFill, backgroundColor: '#000' },
   prompt: { alignItems: 'center' },
   ring: {
     width: 180,
