@@ -11,6 +11,7 @@ This repo holds several independent projects that share nothing at build or run 
 | `ChatBotAdmin/`, `ChatBotServer/`, `SampleApplication/` | Mentor Chatbot platform | .NET 9 / .NET 4.8 | `CHATBOT.md` |
 | `orchards-at-greentree/` | The Orchards Trash & Recycling phone app | React Native (Expo SDK 57), iOS + Android | `orchards-at-greentree/README.md` |
 | `DocBot/` | Doc Chatbot homebrew prototype | Python, Ollama, Chroma | `DocBot/README.md` |
+| `EscapeRoom_NFCCardVideos/` | NFC Video Player: escape room card video kiosk (Galaxy Tab A8) | React Native (Expo SDK 58), Android only | `EscapeRoom_NFCCardVideos/README.md` |
 | `docs/` | Static privacy policy and support pages for the phone app's store listings (served by GitHub Pages from `main` `/docs`) | HTML | — |
 
 ## README maintenance
@@ -18,6 +19,7 @@ This repo holds several independent projects that share nothing at build or run 
 The root `README.md` is just an index linking to each project's own README. Keep each project's README current with that project's code:
 
 - **ChatBot**: after any ChatBot code change that affects user-facing behaviour, new capabilities, configuration, architecture, or the embed/deployment workflow, update `CHATBOT.md`. This includes (but is not limited to): new pages or API endpoints, changes to `appsettings.json` keys, changes to the widget embed contract, new rate-limit or kill-switch behaviour, and changes to the processing pipeline.
+- **NFC card videos**: after any change to user-facing behaviour, the hardware setup, the saved config shape, or the build process, update `EscapeRoom_NFCCardVideos/README.md`.
 - **Phone app**: after any change to the app's user-facing behaviour, the `schedule.json` format or validation rules, settings, localization, the release/version process, build configuration, or project layout, update `orchards-at-greentree/README.md`. If a change affects what data the app stores or sends, or how users get support, also update `docs/privacy-policy.html` / `docs/support.html`.
 
 ---
@@ -171,3 +173,22 @@ Scheduled notifications don't reliably fire in Expo Go. Test reminders in a dev 
 
   The app README has the full walkthrough.
 - **Secrets**: never commit signing credentials (`credentials.json`, `credentials/`, `*.jks`). They're gitignored.
+
+---
+
+# NFC Video Player (`EscapeRoom_NFCCardVideos/`)
+
+Android-only kiosk app ("NFC Video Player", Expo project `@toddmclain/nfc-video-player`) for a friend's escape room. A Galaxy Tab A8 is mounted in a wall/box; players tap NFC cards and the tablet plays the linked video full screen, then returns to a "Tap your card" screen.
+
+## Commands
+
+Run from `EscapeRoom_NFCCardVideos/`: `npm run typecheck`, `npx expo-doctor`, `npm run android` (dev build), `npm run android:release`, `eas build --platform android --profile apk`. No test runner. Use `npx expo install` for dependencies.
+
+## Architecture
+
+- **The Tab A8 has no NFC.** Cards are read by a USB keyboard-emulation reader that types the card UID + Enter. `src/components/CardReaderInput.tsx` is a hidden, always-refocusing `TextInput` (`showSoftInputOnFocus={false}`) that collects the keystrokes and also submits after a 300 ms pause. Don't switch to Android NFC APIs (`react-native-nfc-manager`) unless the hardware changes. Only mount one `CardReaderInput` at a time, and never while another text field is in use.
+- **Cards aren't programmed.** Factory UIDs are linked to videos in the app (`CardLink`). UIDs pass through `normalizeUid` before matching.
+- **Config** (`src/lib/config.ts`): one `AppConfig` object in AsyncStorage under `nfcvideos.config.v1`, accessed through `useConfig()` (`src/lib/ConfigContext.tsx`). New fields need a default in `defaultConfig`; `loadConfig` merges saved data over it.
+- **Videos** (`src/lib/videos.ts`): imported with `File.pickFileAsync` from the new `expo-file-system` API (not `/legacy`) and copied into `Paths.document/videos/`. Playback uses `expo-video`.
+- **Kiosk**: `App.tsx` keeps the screen awake, hides status/navigation bars and swallows Back. Staff open `AdminScreen` by long-pressing the top-left corner for 3 s and entering the PIN (default `1234`). Admin auto-exits after 5 minutes idle. Colors/spacing come from `src/theme.ts`.
+- `android/` is generated (CNG) and gitignored: change native config through `app.json` and plugins only.
