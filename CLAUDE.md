@@ -11,7 +11,7 @@ This repo holds several independent projects that share nothing at build or run 
 | `ChatBotAdmin/`, `ChatBotServer/`, `SampleApplication/` | Mentor Chatbot platform | .NET 9 / .NET 4.8 | `CHATBOT.md` |
 | `orchards-at-greentree/` | The Orchards Trash & Recycling phone app | React Native (Expo SDK 57), iOS + Android | `orchards-at-greentree/README.md` |
 | `DocBot/` | Doc Chatbot homebrew prototype | Python, Ollama, Chroma | `DocBot/README.md` |
-| `EscapeRoom_NFCCardVideos/` | NFC Video Player: escape room card video kiosk (Galaxy Tab A8) | React Native (Expo SDK 58), Android only | `EscapeRoom_NFCCardVideos/README.md` |
+| `NFCVideoPlayer/` | NFC Video Player: escape room card video kiosk (Galaxy Tab A8) | React Native (Expo SDK 58), Android only | `NFCVideoPlayer/README.md` |
 | `docs/` | Static privacy policy and support pages for the phone app's store listings (served by GitHub Pages from `main` `/docs`) | HTML | — |
 
 ## README maintenance
@@ -19,7 +19,7 @@ This repo holds several independent projects that share nothing at build or run 
 The root `README.md` is just an index linking to each project's own README. Keep each project's README current with that project's code:
 
 - **ChatBot**: after any ChatBot code change that affects user-facing behaviour, new capabilities, configuration, architecture, or the embed/deployment workflow, update `CHATBOT.md`. This includes (but is not limited to): new pages or API endpoints, changes to `appsettings.json` keys, changes to the widget embed contract, new rate-limit or kill-switch behaviour, and changes to the processing pipeline.
-- **NFC card videos**: after any change to user-facing behaviour, the hardware setup, the saved config shape, or the build process, update `EscapeRoom_NFCCardVideos/README.md`.
+- **NFC card videos**: after any change to user-facing behaviour, the hardware setup, the saved config shape, or the build process, update `NFCVideoPlayer/README.md`.
 - **Phone app**: after any change to the app's user-facing behaviour, the `schedule.json` format or validation rules, settings, localization, the release/version process, build configuration, or project layout, update `orchards-at-greentree/README.md`. If a change affects what data the app stores or sends, or how users get support, also update `docs/privacy-policy.html` / `docs/support.html`.
 
 ---
@@ -176,13 +176,13 @@ Scheduled notifications don't reliably fire in Expo Go. Test reminders in a dev 
 
 ---
 
-# NFC Video Player (`EscapeRoom_NFCCardVideos/`)
+# NFC Video Player (`NFCVideoPlayer/`)
 
 Android-only kiosk app ("NFC Video Player", Expo project `@toddmclain/nfc-video-player`) for a friend's escape room. A Galaxy Tab A8 is mounted in a wall/box; players tap NFC cards and the tablet plays the linked video full screen, then returns to a "Tap your card" screen.
 
 ## Commands
 
-Run from `EscapeRoom_NFCCardVideos/`: `npm run typecheck`, `npx expo-doctor`, `npm run android` (dev build), `npm run android:release`, `eas build --platform android --profile apk`. No test runner. Use `npx expo install` for dependencies.
+Run from `NFCVideoPlayer/`: `npm run typecheck`, `npx expo-doctor`, `npm run android` (dev build), `npm run android:release`, `eas build --platform android --profile apk`. No test runner. Use `npx expo install` for dependencies.
 
 ## Architecture
 

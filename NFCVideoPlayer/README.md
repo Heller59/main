@@ -105,7 +105,7 @@ apart.
 
 ## Development
 
-Run from `EscapeRoom_NFCCardVideos/`:
+Run from `NFCVideoPlayer/`:
 
 ```bash
 npm install

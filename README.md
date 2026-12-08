@@ -27,7 +27,7 @@ An escape-room prop: players tap NFC cards on a reader attached to a wall-mounte
 Android tablet, and the tablet plays the video linked to each card. Staff link
 cards to videos in a PIN-protected setup screen.
 
-**[→ Full README](./EscapeRoom_NFCCardVideos/README.md)**
+**[→ Full README](./NFCVideoPlayer/README.md)**
 
 ---
 
