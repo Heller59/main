@@ -27,7 +27,8 @@
         {
           "hidden": true
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "owner": "toddmclain",
     "extra": {

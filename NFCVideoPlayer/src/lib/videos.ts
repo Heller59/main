@@ -1,6 +1,7 @@
 import { Directory, File, Paths } from 'expo-file-system';
 
 import { newId, type Video } from './config';
+import { pickAndCopy } from './pickFile';
 
 /** Imported videos live in the app's private storage, so they work offline. */
 function videosDir(): Directory {
@@ -35,18 +36,9 @@ export function freeSpaceGb(): number {
  * Returns null if the user canceled.
  */
 export async function importVideo(): Promise<Video | null> {
-  const picked = await File.pickFileAsync({ mimeTypes: 'video/*' });
-  if (picked.canceled) return null;
-
-  const source = picked.result;
-  const id = newId();
-  const ext = source.extension || '.mp4';
-  const fileName = `${id}${ext.startsWith('.') ? ext : `.${ext}`}`;
-  const dest = new File(videosDir(), fileName);
-  await source.copy(dest);
-
-  const baseName = source.name.replace(/\.[^.]+$/, '');
-  return { id, name: baseName || 'Untitled video', fileName };
+  const imported = await pickAndCopy('video/*', videosDir(), '.mp4');
+  if (!imported) return null;
+  return { id: newId(), name: imported.displayName || 'Untitled video', fileName: imported.fileName };
 }
 
 export function deleteVideoFile(video: Video): void {

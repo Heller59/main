@@ -1,6 +1,6 @@
 import { Directory, File, Paths } from 'expo-file-system';
 
-import { newId } from './config';
+import { pickAndCopy } from './pickFile';
 
 /** Imported images (the tap screen image) live in the app's private storage. */
 function imagesDir(): Directory {
@@ -23,14 +23,8 @@ export function imageExists(fileName: string | null): fileName is string {
  * Returns the stored file name, or null if the user canceled.
  */
 export async function importImage(): Promise<string | null> {
-  const picked = await File.pickFileAsync({ mimeTypes: 'image/*' });
-  if (picked.canceled) return null;
-
-  const source = picked.result;
-  const ext = source.extension || '.png';
-  const fileName = `${newId()}${ext.startsWith('.') ? ext : `.${ext}`}`;
-  await source.copy(new File(imagesDir(), fileName));
-  return fileName;
+  const imported = await pickAndCopy('image/*', imagesDir(), '.png');
+  return imported?.fileName ?? null;
 }
 
 export function deleteImage(fileName: string | null): void {
