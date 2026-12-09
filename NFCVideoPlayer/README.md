@@ -129,11 +129,11 @@ Updating a kiosk tablet: install a newer kiosk APK over it with
 There are two ways to open the setup screen from the "Tap your card" screen.
 Staff choose one on the **Admin** tab; only the chosen one works.
 
-- **Hold Middle of Screen + PIN**: hold the middle of the screen for 7
+- **Hold Middle + PIN**: hold the middle of the screen for 7
   seconds, then enter the staff PIN in the **Staff Access** keypad. The default PIN is **1234**: change it on the Admin
   access tab, where "Current PIN" shows it as dots (Show reveals it for 10 seconds).
   Admin cards do nothing in this mode.
-- **Tap an Admin Card**: tapping any admin card opens the setup screen straight
+- **Tap Admin Card**: tapping any admin card opens the setup screen straight
   away, with no PIN (even while a video is playing). Holding the middle of the
   screen does nothing in this mode.
 
@@ -146,14 +146,14 @@ touch.
 
 ### Admin cards (Admin tab)
 
-1. Tap **Scan an Admin Card to Add or Edit**, then tap a card on the reader.
+1. Tap **Scan Admin Card**, then tap a card on the reader.
 2. Give it a name (e.g. "Manager card") and save. Admin cards don't play a
    video.
 3. Tap the same card (or its row) later to rename or remove it.
 
 Safeguards against locking staff out:
 
-- **Tap an Admin Card** can't be chosen until at least one admin card exists.
+- **Tap Admin Card** can't be chosen until at least one admin card exists.
 - While admin cards are in use, the last admin card can't be removed. Add
   another or switch back to the middle of screen + PIN first.
 - A card is either a video card or an admin card, never both: scanning a video
@@ -183,7 +183,7 @@ screen exactly.
 
 ### Linking cards (Cards tab)
 
-1. Tap **Scan a Card to Add or Edit**, then tap a card on the reader.
+1. Tap **Scan Card**, then tap a card on the reader.
 2. Give it a label (for staff, e.g. "Clue 1") and pick the video or picture
    it shows. Save stays disabled until one is picked.
 3. Save. Tap the same card later to edit or remove it.
@@ -203,7 +203,7 @@ closes by itself after 30 seconds.
 1. Tap a corner in the list.
 2. Pick the video or picture. To require a code, turn **Code Required** on and
    enter a 4 to 8 digit code. Save stays disabled until everything needed is set.
-3. Tap the corner again later to change it, or **Turn Off This Corner**.
+3. Tap the corner again later to change it, or **Turn Off Corner**.
 
 All four corners are available, and a corner that isn't set up does nothing.
 Deleting a video or picture leaves its corners set up but inactive until
@@ -212,10 +212,10 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 ### Main Screen tab
 
 - **Main screen**: what players see while the tablet waits for a card. Choose
-  **Show Text** (a title and subtitle you can edit) or **Show an Image**. For
+  **Show Text** (a title and subtitle you can edit) or **Show Image**. For
   an image, tap **Choose Image** and pick a picture already on the tablet; the
   app keeps its own copy. Make it 1920 × 1200 pixels, landscape, PNG or JPG
-  (the Tab A8's screen size). **Show Whole Image** adds black bars if the
+  (the Tab A8's screen size). **Fit Image** adds black bars if the
   shape doesn't match the screen; **Fill Screen** crops the edges instead. If
   image mode is on but no image is chosen, the text is shown.
 - The message for a card that isn't set up (always shown as text).

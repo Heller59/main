@@ -56,7 +56,7 @@ export function SettingsTab() {
             onPress={() => update((c) => ({ ...c, idleDisplay: 'text' }))}
           />
           <Button
-            label="Show an Image"
+            label="Show Image"
             variant={config.idleDisplay === 'image' ? 'primary' : 'secondary'}
             onPress={() => update((c) => ({ ...c, idleDisplay: 'image' }))}
           />
@@ -87,7 +87,7 @@ export function SettingsTab() {
                 <Text style={[ui.muted, styles.fitLabel]}>How the image fits the screen</Text>
                 <View style={styles.inline}>
                   <Button
-                    label="Show Whole Image"
+                    label="Fit Image"
                     variant={config.idleImageFit === 'contain' ? 'primary' : 'secondary'}
                     onPress={() => update((c) => ({ ...c, idleImageFit: 'contain' }))}
                   />
@@ -217,7 +217,7 @@ function KioskSection() {
           </Text>
           <View style={styles.inline}>
             {status.locked ? (
-              <Button label="Unlock Tablet for Maintenance" onPress={() => run(() => native.unlock())} disabled={busy} />
+              <Button label="Unlock Tablet" onPress={() => run(() => native.unlock())} disabled={busy} />
             ) : (
               <Button label="Lock Again" variant="primary" onPress={() => run(() => native.lock())} disabled={busy} />
             )}

@@ -115,7 +115,7 @@ export function CardsTab() {
       ) : (
         <View style={styles.actions}>
           <Button
-            label="Scan a Card to Add or Edit"
+            label="Scan Card"
             variant="primary"
             onPress={() => {
               setScanError(null);
