@@ -28,7 +28,9 @@ export function CornersTab() {
   const save = () => {
     if (!draft || !codeOk || !hasVideo) return;
     const { corner, code, videoId, codeRequired } = draft;
-    update((c) => ({ ...c, corners: { ...c.corners, [corner]: { code, videoId, codeRequired: !!codeRequired } } }));
+    // A corner without Code Required keeps no code.
+    const link = { code: codeRequired ? code : '', videoId, codeRequired: !!codeRequired };
+    update((c) => ({ ...c, corners: { ...c.corners, [corner]: link } }));
     setDraft(null);
   };
 
@@ -59,7 +61,7 @@ export function CornersTab() {
             <Button
               label="Off"
               variant={needsCode ? 'secondary' : 'primary'}
-              onPress={() => setDraft({ ...draft, codeRequired: false })}
+              onPress={() => setDraft({ ...draft, codeRequired: false, code: '' })}
             />
             <Button
               label="On"
