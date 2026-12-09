@@ -78,13 +78,13 @@ export function MediaTab() {
     <View>
       <View style={styles.top}>
         <Button
-          label={busy === 'video' ? 'Copying video…' : 'Import a video'}
+          label={busy === 'video' ? 'Copying video…' : 'Import Video'}
           variant="primary"
           onPress={() => doImport('video')}
           disabled={!!busy}
         />
         <Button
-          label={busy === 'picture' ? 'Copying picture…' : 'Import a picture'}
+          label={busy === 'picture' ? 'Copying picture…' : 'Import Picture'}
           variant="primary"
           onPress={() => doImport('picture')}
           disabled={!!busy}

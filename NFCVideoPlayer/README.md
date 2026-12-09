@@ -169,7 +169,7 @@ access is on, the only way back in is clearing the app's data (Settings > Apps
 ### Adding videos and pictures (Media tab)
 
 1. Copy the files onto the tablet (USB cable to a PC, Google Drive, etc.).
-2. Tap **Import a video** or **Import a picture** and pick the file. The app
+2. Tap **Import Video** or **Import Picture** and pick the file. The app
    copies it into its own storage, so the original can be deleted afterwards.
 3. Rename it to something staff will recognize, and use **Preview** to check
    it.
