@@ -7,7 +7,7 @@ import { AccessTab } from './admin/AccessTab';
 import { CardsTab } from './admin/CardsTab';
 import { CornersTab } from './admin/CornersTab';
 import { SettingsTab } from './admin/SettingsTab';
-import { VideosTab } from './admin/VideosTab';
+import { MediaTab } from './admin/MediaTab';
 import { colors, radius, spacing } from '../theme';
 
 /** Go back to the tap screen if staff walk away and leave this open. */
@@ -15,7 +15,7 @@ const IDLE_EXIT_MS = 5 * 60 * 1000;
 
 const TABS = [
   { key: 'cards', label: 'Cards', Component: CardsTab },
-  { key: 'videos', label: 'Videos', Component: VideosTab },
+  { key: 'media', label: 'Videos & pictures', Component: MediaTab },
   { key: 'corners', label: 'Corners', Component: CornersTab },
   { key: 'settings', label: 'Settings', Component: SettingsTab },
   { key: 'access', label: 'Admin access', Component: AccessTab },

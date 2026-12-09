@@ -1,14 +1,32 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-/** A video file the staff imported into the app's private storage. */
+/**
+ * A video or picture the staff imported into the app's private storage.
+ * (Called Video for history: saved data from before pictures has no `kind`.)
+ */
 export type Video = {
   id: string;
   name: string;
-  /** File name inside the app's videos folder (see videos.ts). */
+  /** File name inside the app's videos folder (see videos.ts). Pictures live there too. */
   fileName: string;
+  /** Missing means 'video'. */
+  kind?: 'video' | 'picture';
+  /** Pictures only: seconds on screen before returning to the tap screen. */
+  seconds?: number;
 };
 
-/** Links one card (by the ID the reader types) to one video. */
+export const DEFAULT_PICTURE_SECONDS = 10;
+
+export function isPicture(item: Video): boolean {
+  return item.kind === 'picture';
+}
+
+export function pictureSeconds(item: Video): number {
+  const s = item.seconds;
+  return typeof s === 'number' && s >= 1 ? s : DEFAULT_PICTURE_SECONDS;
+}
+
+/** Links one card (by the ID the reader types) to one video or picture (`videoId`). */
 export type CardLink = {
   uid: string;
   label: string;
@@ -38,7 +56,7 @@ export const CORNERS: { key: Corner; label: string }[] = [
   { key: 'bottomRight', label: 'Bottom right' },
 ];
 
-/** An optional hidden corner: hold it, enter its code, and its video plays. */
+/** An optional hidden corner: tap it, enter its code, and its video or picture shows. */
 export type CornerLink = {
   code: string;
   videoId: string | null;

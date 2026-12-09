@@ -1,7 +1,8 @@
 # NFC Video Player
 
 An Android kiosk app for an escape room. Players are handed NFC cards. When a
-card touches the reader, the tablet plays the video linked to that card, full
+card touches the reader (or a player taps a hidden corner and enters its
+code), the tablet plays the linked video or shows the linked picture, full
 screen, then goes back to a "Tap your card" screen (text or a custom image).
 
 Built with Expo (SDK 58) / React Native, for a Samsung Galaxy Tab A8 mounted in
@@ -113,25 +114,28 @@ Safeguards against locking staff out:
 
 Keep a spare admin card somewhere safe. If every admin card is lost while card
 access is on, the only way back in is clearing the app's data (Settings > Apps
-> NFC Video Player > Storage > Clear data), which erases all cards, videos and settings.
+> NFC Video Player > Storage > Clear data), which erases all cards, videos, pictures and settings.
 
-### Adding videos (Videos tab)
+### Adding videos and pictures (Videos & pictures tab)
 
-1. Copy the video files onto the tablet (USB cable to a PC, Google Drive,
-   etc.).
-2. Tap **Import a video** and pick the file. The app copies it into its own
-   storage, so the original can be deleted afterwards.
+1. Copy the files onto the tablet (USB cable to a PC, Google Drive, etc.).
+2. Tap **Import a video** or **Import a picture** and pick the file. The app
+   copies it into its own storage, so the original can be deleted afterwards.
 3. Rename it to something staff will recognize, and use **Preview** to check
-   it plays.
+   it.
+4. For a picture, tap **Seconds** to set how long it stays on screen before
+   the tap screen comes back (1 to 600 seconds, default **10**).
 
 MP4 with H.264 video and AAC audio plays most reliably. 1080p or lower is
-plenty for a 10.5" screen and keeps files small.
+plenty for a 10.5" screen and keeps files small. Pictures are shown whole
+(black bars if the shape doesn't match); 1920 × 1200 PNG or JPG fits the
+screen exactly.
 
 ### Linking cards (Cards tab)
 
 1. Tap **Scan a card to add or edit**, then tap a card on the reader.
-2. Give it a label (for staff, e.g. "Clue 1") and pick the video it plays.
-   Save stays disabled until a video is picked.
+2. Give it a label (for staff, e.g. "Clue 1") and pick the video or picture
+   it shows. Save stays disabled until one is picked.
 3. Save. Tap the same card later to edit or remove it.
 
 Write the label on the card itself (or on a sticker) so staff can tell them
@@ -139,20 +143,20 @@ apart.
 
 ### Hidden corners (Corners tab)
 
-Each corner of the tap screen can optionally hide a video. A player taps the
-corner, an **Enter Code** keypad asks for that corner's code, and the right code
-plays the corner's video, just like tapping a card. A wrong code shows "Wrong
+Each corner of the tap screen can optionally hide a video or picture. A player
+taps the corner, an **Enter Code** keypad asks for that corner's code, and the
+right code shows the corner's video or picture, just like tapping a card. A wrong code shows "Wrong
 code"; the keypad closes by itself after 30 seconds.
 
 1. Tap a corner in the list.
-2. Enter a 4 to 8 digit code and pick the video. Save stays disabled until
-   both are set.
+2. Enter a 4 to 8 digit code and pick the video or picture. Save stays
+   disabled until both are set.
 3. Tap the corner again later to change it, or **Turn off this corner**.
 
 All four corners are available, and a corner that isn't set up does nothing.
-Deleting a video
-leaves its corners set up but inactive until another video is picked. Corner
-taps follow the "card tapped while a video is playing" setting.
+Deleting a video or picture leaves its corners set up but inactive until
+another is picked. Corner taps follow the "card tapped while a video is
+playing" setting (a picture on screen counts as playing).
 
 ### Settings tab
 
@@ -164,17 +168,18 @@ taps follow the "card tapped while a video is playing" setting.
   shape doesn't match the screen; **Fill screen** crops the edges instead. If
   image mode is on but no image is chosen, the text is shown.
 - The message for a card that isn't set up (always shown as text).
-- What happens when a card is tapped while a video is playing: switch to the
-  new video (default), or ignore taps until the video ends.
+- What happens when a card is tapped while a video or picture is showing:
+  switch to the new one (default), or ignore taps until it ends.
 
 ### Behavior details
 
 - The same card tapped again within 2 seconds is ignored (readers can
   double-read).
-- In corner mode an admin card counts as an unknown card.
-- An unknown card, a card with no video, or a missing video file shows the
+- In PIN mode an admin card counts as an unknown card.
+- An unknown card, a card with nothing assigned, or a missing file shows the
   unknown-card message for 4 seconds.
-- After a video ends, the app returns to the tap screen.
+- After a video ends, or a picture's seconds run out, the app returns to the
+  tap screen.
 - The Back button never leaves the app.
 
 ## Development
@@ -210,11 +215,11 @@ through `app.json` and config plugins.
 |---|---|
 | `App.tsx` | Keeps the screen awake, hides system bars, blocks Back, switches kiosk/admin. |
 | `src/screens/KioskScreen.tsx` | Tap screen and full-screen video player. |
-| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos, Corners, Settings and Admin access tabs (`src/screens/admin/`). |
+| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos & pictures, Corners, Settings and Admin access tabs (`src/screens/admin/`). |
 | `src/components/CardReaderInput.tsx` | Hidden text field that receives card IDs from the reader. |
 | `src/components/PinPad.tsx` | PIN entry for the staff screen. |
-| `src/lib/config.ts` | Saved settings, cards, admin cards, admin access method, corner codes and video list (AsyncStorage key `nfcvideos.config.v1`). |
-| `src/lib/videos.ts` | Importing, locating and deleting video files in app storage. |
+| `src/lib/config.ts` | Saved settings, cards, admin cards, admin access method, corner codes and the video and picture list (`videos`; pictures have `kind: "picture"` and `seconds`) (AsyncStorage key `nfcvideos.config.v1`). |
+| `src/lib/videos.ts` | Importing, locating and deleting video and picture files in app storage. |
 | `src/lib/images.ts` | Importing and deleting the tap screen image in app storage. |
 | `src/theme.ts` | Colors and spacing tokens. |
 

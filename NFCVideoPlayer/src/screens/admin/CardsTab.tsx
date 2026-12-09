@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { CardReaderInput } from '../../components/CardReaderInput';
 import { Button, Field, Section, ui } from '../../components/ui';
-import type { CardLink } from '../../lib/config';
+import { isPicture, type CardLink } from '../../lib/config';
 import { useConfig } from '../../lib/ConfigContext';
 import { colors, radius, spacing } from '../../theme';
 
@@ -15,7 +15,10 @@ export function CardsTab() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
 
-  const videoName = (id: string | null) => config.videos.find((v) => v.id === id)?.name;
+  const videoName = (id: string | null) => {
+    const v = config.videos.find((x) => x.id === id);
+    return v && `${isPicture(v) ? '🖼' : '▶'} ${v.name}`;
+  };
 
   const onScan = (uid: string) => {
     setScanning(false);
@@ -36,7 +39,7 @@ export function CardsTab() {
     );
   };
 
-  // A card can only be saved once it points at a video that still exists.
+  // A card can only be saved once it points at a video or picture that still exists.
   const hasVideo = !!draft?.videoId && config.videos.some((v) => v.id === draft.videoId);
 
   const save = () => {
@@ -78,9 +81,9 @@ export function CardsTab() {
             value={draft.label}
             onChangeText={(label) => setDraft({ ...draft, label })}
           />
-          <Text style={styles.pickLabel}>Video to play</Text>
+          <Text style={styles.pickLabel}>Video or picture to show</Text>
           {config.videos.length === 0 ? (
-            <Text style={ui.warn}>No videos yet. Import one on the Videos tab first.</Text>
+            <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Videos & pictures tab first.</Text>
           ) : (
             <View style={styles.chips}>
               {config.videos.map((v) => {
@@ -91,14 +94,17 @@ export function CardsTab() {
                     onPress={() => setDraft({ ...draft, videoId: v.id })}
                     style={[styles.chip, selected && styles.chipSelected]}
                   >
-                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{v.name}</Text>
+                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
+                      {isPicture(v) ? '🖼 ' : '▶ '}
+                      {v.name}
+                    </Text>
                   </Pressable>
                 );
               })}
             </View>
           )}
           {!hasVideo && config.videos.length > 0 && (
-            <Text style={[ui.warn, styles.hint]}>Pick a video for this card before saving.</Text>
+            <Text style={[ui.warn, styles.hint]}>Pick a video or picture for this card before saving.</Text>
           )}
           <View style={styles.actions}>
             <Button label="Save" variant="primary" onPress={save} disabled={!hasVideo} />
@@ -137,7 +143,7 @@ export function CardsTab() {
                 <Text style={ui.rowTitle}>{card.label}</Text>
                 <Text style={[ui.rowSub, ui.mono]}>{card.uid}</Text>
               </View>
-              {name ? <Text style={ui.muted}>▶ {name}</Text> : <Text style={ui.warn}>No video</Text>}
+              {name ? <Text style={ui.muted}>{name}</Text> : <Text style={ui.warn}>Nothing assigned</Text>}
             </Pressable>
           );
         })}

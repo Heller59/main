@@ -2,21 +2,24 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button, Field, Section, ui } from '../../components/ui';
-import { CODE_PATTERN, CORNERS, type Corner, type CornerLink } from '../../lib/config';
+import { CODE_PATTERN, CORNERS, isPicture, type Corner, type CornerLink } from '../../lib/config';
 import { useConfig } from '../../lib/ConfigContext';
 import { colors, radius, spacing } from '../../theme';
 
 type Draft = CornerLink & { corner: Corner };
 
 /**
- * Optional hidden corners on the tap screen. Holding a set-up corner for 3
- * seconds asks for its code; the right code plays its video, like a card.
+ * Optional hidden corners on the tap screen. Tapping a set-up corner asks for
+ * its code; the right code shows its video or picture, like a card.
  */
 export function CornersTab() {
   const { config, update } = useConfig();
   const [draft, setDraft] = useState<Draft | null>(null);
 
-  const videoName = (id: string | null) => config.videos.find((v) => v.id === id)?.name;
+  const videoName = (id: string | null) => {
+    const v = config.videos.find((x) => x.id === id);
+    return v && `${isPicture(v) ? '🖼' : '▶'} ${v.name}`;
+  };
 
   const codeOk = !!draft && CODE_PATTERN.test(draft.code);
   const hasVideo = !!draft?.videoId && config.videos.some((v) => v.id === draft.videoId);
@@ -42,8 +45,8 @@ export function CornersTab() {
   return (
     <View>
       <Text style={[ui.muted, styles.intro]}>
-        Each corner of the tap screen can hide a video. Players tap the corner, enter its code, and the
-        video plays. Corners are optional: one that isn't set up does nothing.
+        Each corner of the tap screen can hide a video or picture. Players tap the corner, enter its code, and it
+        shows, just like a card. Corners are optional: one that isn't set up does nothing.
       </Text>
 
       {draft && (
@@ -58,9 +61,9 @@ export function CornersTab() {
               maxLength={8}
             />
           </View>
-          <Text style={styles.pickLabel}>Video to play</Text>
+          <Text style={styles.pickLabel}>Video or picture to show</Text>
           {config.videos.length === 0 ? (
-            <Text style={ui.warn}>No videos yet. Import one on the Videos tab first.</Text>
+            <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Videos & pictures tab first.</Text>
           ) : (
             <View style={styles.chips}>
               {config.videos.map((v) => {
@@ -71,7 +74,10 @@ export function CornersTab() {
                     onPress={() => setDraft({ ...draft, videoId: v.id })}
                     style={[styles.chip, selected && styles.chipSelected]}
                   >
-                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{v.name}</Text>
+                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
+                      {isPicture(v) ? '🖼 ' : '▶ '}
+                      {v.name}
+                    </Text>
                   </Pressable>
                 );
               })}
@@ -79,7 +85,7 @@ export function CornersTab() {
           )}
           {(!codeOk || (!hasVideo && config.videos.length > 0)) && (
             <Text style={[ui.warn, styles.hint]}>
-              {!codeOk ? 'Enter a code of 4 to 8 digits' : 'Pick a video'} before saving.
+              {!codeOk ? 'Enter a code of 4 to 8 digits' : 'Pick a video or picture'} before saving.
             </Text>
           )}
           <View style={styles.actions}>
@@ -109,9 +115,9 @@ export function CornersTab() {
               {!link ? (
                 <Text style={ui.muted}>Off</Text>
               ) : video ? (
-                <Text style={ui.muted}>▶ {video}</Text>
+                <Text style={ui.muted}>{video}</Text>
               ) : (
-                <Text style={ui.warn}>No video (does nothing)</Text>
+                <Text style={ui.warn}>Nothing assigned (does nothing)</Text>
               )}
             </Pressable>
           );

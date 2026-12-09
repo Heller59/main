@@ -4,7 +4,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 
 import { CardReaderInput } from '../components/CardReaderInput';
 import { PinPad } from '../components/PinPad';
-import { CORNERS, type Corner, type Video } from '../lib/config';
+import { CORNERS, isPicture, pictureSeconds, type Corner, type Video } from '../lib/config';
 import { useConfig } from '../lib/ConfigContext';
 import { imageExists, imageUri } from '../lib/images';
 import { videoExists, videoUri } from '../lib/videos';
@@ -29,6 +29,8 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const { config } = useConfig();
   const [mode, setMode] = useState<Mode>('idle');
   const [message, setMessage] = useState('');
+  /** While a picture card/corner is showing (mode 'playing'), its file URI. */
+  const [picture, setPicture] = useState<string | null>(null);
   /** Which hidden corner's keypad is open: the staff unlock or a video corner. */
   const [pinFor, setPinFor] = useState<'admin' | Corner | null>(null);
   const pinVisible = pinFor !== null;
@@ -105,12 +107,21 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
     await playVideo(video);
   };
 
+  /** Shows a video, or a picture for its number of seconds, then returns to the tap screen. */
   const playVideo = async (video: Video) => {
     if (!videoExists(video)) {
-      showMessage('This video could not be played');
+      showMessage(isPicture(video) ? 'This picture could not be shown' : 'This video could not be played');
       return;
     }
     clearMessageTimer();
+    if (isPicture(video)) {
+      player.pause();
+      setPicture(videoUri(video));
+      changeMode('playing');
+      messageTimerRef.current = setTimeout(() => changeMode('idle'), pictureSeconds(video) * 1000);
+      return;
+    }
+    setPicture(null);
     changeMode('playing');
     try {
       await player.replaceAsync({ uri: videoUri(video) });
@@ -131,6 +142,12 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         contentFit="contain"
         allowsPictureInPicture={false}
       />
+
+      {mode === 'playing' && picture && (
+        <View style={styles.imageOverlay}>
+          <Image source={{ uri: picture }} style={StyleSheet.absoluteFill} resizeMode="contain" />
+        </View>
+      )}
 
       {mode === 'idle' && idleImage ? (
         <View style={styles.imageOverlay}>

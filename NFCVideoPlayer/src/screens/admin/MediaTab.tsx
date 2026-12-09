@@ -3,27 +3,38 @@ import { Alert, StyleSheet, Text, View } from 'react-native';
 
 import { Button, Field, Section, ui } from '../../components/ui';
 import { VideoPreview } from '../../components/VideoPreview';
-import type { Video } from '../../lib/config';
+import { isPicture, pictureSeconds, type Video } from '../../lib/config';
 import { useConfig } from '../../lib/ConfigContext';
-import { deleteVideoFile, freeSpaceGb, importVideo, videoSizeMb } from '../../lib/videos';
+import { deleteVideoFile, freeSpaceGb, importPicture, importVideo, videoSizeMb } from '../../lib/videos';
 import { spacing } from '../../theme';
 
-export function VideosTab() {
+export function MediaTab() {
   const { config, update } = useConfig();
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<'video' | 'picture' | null>(null);
+  const [seconds, setSeconds] = useState<{ id: string; text: string } | null>(null);
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [preview, setPreview] = useState<Video | null>(null);
 
-  const doImport = async () => {
-    setBusy(true);
+  const doImport = async (kind: 'video' | 'picture') => {
+    setBusy(kind);
     try {
-      const video = await importVideo();
-      if (video) update((c) => ({ ...c, videos: [...c.videos, video] }));
+      const item = kind === 'video' ? await importVideo() : await importPicture();
+      if (item) update((c) => ({ ...c, videos: [...c.videos, item] }));
     } catch (e) {
       Alert.alert('Import failed', String(e));
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
+  };
+
+  /** Pictures: whole seconds, 1 to 600. Anything else keeps the old value. */
+  const saveSeconds = () => {
+    if (!seconds) return;
+    const n = Math.round(Number(seconds.text));
+    if (Number.isFinite(n) && n >= 1 && n <= 600) {
+      update((c) => ({ ...c, videos: c.videos.map((v) => (v.id === seconds.id ? { ...v, seconds: n } : v)) }));
+    }
+    setSeconds(null);
   };
 
   const saveRename = () => {
@@ -41,7 +52,7 @@ export function VideosTab() {
       Object.values(config.corners).filter((c) => c?.videoId === video.id).length;
     Alert.alert(
       `Delete "${video.name}"?`,
-      used ? `${used} card(s) or corner(s) use this video and will play nothing until you pick another.` : undefined,
+      used ? `${used} card(s) or corner(s) use this and will show nothing until you pick another.` : undefined,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -66,21 +77,53 @@ export function VideosTab() {
   return (
     <View>
       <View style={styles.top}>
-        <Button label={busy ? 'Copying video…' : 'Import a video'} variant="primary" onPress={doImport} disabled={busy} />
+        <Button
+          label={busy === 'video' ? 'Copying video…' : 'Import a video'}
+          variant="primary"
+          onPress={() => doImport('video')}
+          disabled={!!busy}
+        />
+        <Button
+          label={busy === 'picture' ? 'Copying picture…' : 'Import a picture'}
+          variant="primary"
+          onPress={() => doImport('picture')}
+          disabled={!!busy}
+        />
         <Text style={ui.muted}>{freeSpaceGb().toFixed(1)} GB free on the tablet</Text>
       </View>
       <Text style={[ui.muted, styles.hint]}>
-        Copy videos to the tablet first (USB cable, Google Drive, etc.), then import them here. The app keeps its own
-        copy, so you can delete the original afterwards. MP4 (H.264) plays most reliably.
+        Copy videos and pictures to the tablet first (USB cable, Google Drive, etc.), then import them here. The app
+        keeps its own copy, so you can delete the original afterwards. MP4 (H.264) plays most reliably. Pictures show
+        full screen for the number of seconds set on each one (10 by default), then the tap screen comes back.
       </Text>
 
-      <Section title={`Videos (${config.videos.length})`}>
-        {config.videos.length === 0 && <Text style={ui.muted}>No videos imported yet.</Text>}
+      <Section title={`Videos and pictures (${config.videos.length})`}>
+        {config.videos.length === 0 && <Text style={ui.muted}>Nothing imported yet.</Text>}
         {config.videos.map((video) => {
           const size = videoSizeMb(video);
           const used =
-      config.cards.filter((c) => c.videoId === video.id).length +
-      Object.values(config.corners).filter((c) => c?.videoId === video.id).length;
+            config.cards.filter((c) => c.videoId === video.id).length +
+            Object.values(config.corners).filter((c) => c?.videoId === video.id).length;
+          const picture = isPicture(video);
+          if (seconds?.id === video.id) {
+            return (
+              <View key={video.id} style={ui.row}>
+                <View style={ui.rowMain}>
+                  <Field
+                    label={`Seconds "${video.name}" stays on screen (1 to 600)`}
+                    autoFocus
+                    value={seconds.text}
+                    keyboardType="number-pad"
+                    maxLength={3}
+                    onChangeText={(text) => setSeconds({ ...seconds, text: text.replace(/\D/g, '') })}
+                    onSubmitEditing={saveSeconds}
+                  />
+                </View>
+                <Button label="Save" variant="primary" onPress={saveSeconds} />
+                <Button label="Cancel" onPress={() => setSeconds(null)} />
+              </View>
+            );
+          }
           if (renaming?.id === video.id) {
             return (
               <View key={video.id} style={ui.row}>
@@ -101,16 +144,26 @@ export function VideosTab() {
           return (
             <View key={video.id} style={ui.row}>
               <View style={ui.rowMain}>
-                <Text style={ui.rowTitle}>{video.name}</Text>
+                <Text style={ui.rowTitle}>
+                  {picture ? '🖼 ' : '▶ '}
+                  {video.name}
+                </Text>
                 {size === null ? (
                   <Text style={ui.warn}>File is missing. Delete this entry and import it again.</Text>
                 ) : (
                   <Text style={ui.rowSub}>
-                    {size.toFixed(1)} MB · used by {used} card{used === 1 ? '' : 's'}
+                    {picture ? `Picture · shows ${pictureSeconds(video)} s` : 'Video'} · {size.toFixed(1)} MB · used by{' '}
+                    {used} card{used === 1 ? '' : 's'} or corner{used === 1 ? '' : 's'}
                   </Text>
                 )}
               </View>
               <Button label="Preview" onPress={() => setPreview(video)} disabled={size === null} />
+              {picture && (
+                <Button
+                  label="Seconds"
+                  onPress={() => setSeconds({ id: video.id, text: String(pictureSeconds(video)) })}
+                />
+              )}
               <Button label="Rename" onPress={() => setRenaming({ id: video.id, name: video.name })} />
               <Button label="Delete" variant="danger" onPress={() => confirmDelete(video)} />
             </View>

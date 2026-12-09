@@ -1,9 +1,9 @@
 import { Directory, File, Paths } from 'expo-file-system';
 
-import { newId, type Video } from './config';
+import { DEFAULT_PICTURE_SECONDS, newId, type Video } from './config';
 import { pickAndCopy } from './pickFile';
 
-/** Imported videos live in the app's private storage, so they work offline. */
+/** Imported videos and pictures live in the app's private storage, so they work offline. */
 function videosDir(): Directory {
   const dir = new Directory(Paths.document, 'videos');
   if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
@@ -39,6 +39,19 @@ export async function importVideo(): Promise<Video | null> {
   const imported = await pickAndCopy('video/*', videosDir(), '.mp4');
   if (!imported) return null;
   return { id: newId(), name: imported.displayName || 'Untitled video', fileName: imported.fileName };
+}
+
+/** Same as importVideo, for a picture shown for DEFAULT_PICTURE_SECONDS until changed. */
+export async function importPicture(): Promise<Video | null> {
+  const imported = await pickAndCopy('image/*', videosDir(), '.png');
+  if (!imported) return null;
+  return {
+    id: newId(),
+    name: imported.displayName || 'Untitled picture',
+    fileName: imported.fileName,
+    kind: 'picture',
+    seconds: DEFAULT_PICTURE_SECONDS,
+  };
 }
 
 export function deleteVideoFile(video: Video): void {
