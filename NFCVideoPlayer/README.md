@@ -45,9 +45,9 @@ video player. Prices and ratings are from December 2026.
 
 | Item | Price | What it does here |
 |---|---|---|
-| **BUISAMG Small USB-C Hub**, 2-pack | $9.99 ($9.39 with coupon) | Plugs into the tablet's USB-C port. Passes through up to 60W of charging while giving the reader a USB-A port, so the tablet charges and reads cards at the same time. Its data ports are USB 2.0 (480 Mbps), which is plenty for a card reader. The second hub is a spare. 4.3 stars, 29 reviews. |
-| **13.56MHz USB RFID Reader** with 3 cards | $29.99 | Keyboard-emulation reader: tapping a card types the card's ID, so it needs no drivers or app. Works with Android (also Windows, macOS, Linux and Raspberry Pi). The 3 included cards are handy for testing. 4.0 stars, 25 reviews. |
-| **IOLUFEC MIFARE Classic 1K RFID Cards**, 30-pack | $12.99 | Thirty blank 13.56 MHz PVC cards, the same frequency as the reader. Each has a fixed ID that can't be rewritten, which is exactly what the app links to a video. Printable, so they can be themed for the room. 4.7 stars, 33 reviews. |
+| [**BUISAMG Small USB-C Hub**](https://www.amazon.com/dp/B0GQT9FNBY), 2-pack | $9.99 ($9.39 with coupon) | Plugs into the tablet's USB-C port. Passes through up to 60W of charging while giving the reader a USB-A port, so the tablet charges and reads cards at the same time. Its data ports are USB 2.0 (480 Mbps), which is plenty for a card reader. The second hub is a spare. 4.3 stars, 29 reviews. |
+| [**13.56MHz USB RFID Reader**](https://www.amazon.com/dp/B0BK7ZMDVH) with 3 cards | $29.99 | Keyboard-emulation reader: tapping a card types the card's ID, so it needs no drivers or app. Works with Android (also Windows, macOS, Linux and Raspberry Pi). The 3 included cards are handy for testing. 4.0 stars, 25 reviews. |
+| [**IOLUFEC MIFARE Classic 1K RFID Cards**](https://www.amazon.com/dp/B0H118FRR3), 30-pack | $12.99 | Thirty blank 13.56 MHz PVC cards, the same frequency as the reader. Each has a fixed ID that can't be rewritten, which is exactly what the app links to a video. Printable, so they can be themed for the room. 4.7 stars, 33 reviews. |
 | USB-C PD wall charger, 25W or more | (any) | Not included with the hub. Powers the hub, which charges the tablet. Many tablets ship with one that works. |
 
 The reader and cards are the same frequency, so they work together out of the
