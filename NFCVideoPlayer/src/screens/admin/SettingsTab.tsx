@@ -48,7 +48,7 @@ export function SettingsTab() {
 
   return (
     <View>
-      <Section title="Tap screen (while waiting for a card)">
+      <Section title="Main screen">
         <View style={[styles.inline, styles.gap]}>
           <Button
             label="Show text"

@@ -209,7 +209,7 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 
 ### Settings tab
 
-- **Tap screen**: what players see while the tablet waits for a card. Choose
+- **Main screen**: what players see while the tablet waits for a card. Choose
   **Show text** (a title and subtitle you can edit) or **Show an image**. For
   an image, tap **Choose image** and pick a picture already on the tablet; the
   app keeps its own copy. Make it 1920 × 1200 pixels, landscape, PNG or JPG
