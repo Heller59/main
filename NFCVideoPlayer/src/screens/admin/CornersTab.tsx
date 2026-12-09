@@ -21,13 +21,14 @@ export function CornersTab() {
     return v && `${isPicture(v) ? '🖼' : '▶'} ${v.name}`;
   };
 
-  const codeOk = !!draft && CODE_PATTERN.test(draft.code);
+  const needsCode = !!draft?.codeRequired;
+  const codeOk = !!draft && (!needsCode || CODE_PATTERN.test(draft.code));
   const hasVideo = !!draft?.videoId && config.videos.some((v) => v.id === draft.videoId);
 
   const save = () => {
     if (!draft || !codeOk || !hasVideo) return;
-    const { corner, code, videoId } = draft;
-    update((c) => ({ ...c, corners: { ...c.corners, [corner]: { code, videoId } } }));
+    const { corner, code, videoId, codeRequired } = draft;
+    update((c) => ({ ...c, corners: { ...c.corners, [corner]: { code, videoId, codeRequired: !!codeRequired } } }));
     setDraft(null);
   };
 
@@ -45,22 +46,38 @@ export function CornersTab() {
   return (
     <View>
       <Text style={[ui.muted, styles.intro]}>
-        Each corner of the main screen can hide a video or picture. Players tap the corner, enter its code, and it
-        shows, just like a card. Corners are optional: one that isn't set up does nothing.
+        Each corner of the main screen can hide a video or picture. Players tap the corner and it shows, just like a
+        card. Turn on Code Required to make them enter the corner's code first. Corners are optional: one that isn't
+        set up does nothing.
       </Text>
 
       {draft && (
         <View style={styles.panel}>
           <Text style={styles.panelTitle}>{label(draft.corner)} corner</Text>
-          <View style={styles.codeField}>
-            <Field
-              label="Code (4 to 8 digits)"
-              value={draft.code}
-              onChangeText={(code) => setDraft({ ...draft, code: code.replace(/\D/g, '') })}
-              keyboardType="number-pad"
-              maxLength={8}
+          <Text style={styles.pickLabel}>Code Required</Text>
+          <View style={[styles.toggle, styles.gap]}>
+            <Button
+              label="Off"
+              variant={needsCode ? 'secondary' : 'primary'}
+              onPress={() => setDraft({ ...draft, codeRequired: false })}
+            />
+            <Button
+              label="On"
+              variant={needsCode ? 'primary' : 'secondary'}
+              onPress={() => setDraft({ ...draft, codeRequired: true })}
             />
           </View>
+          {needsCode && (
+            <View style={styles.codeField}>
+              <Field
+                label="Code (4 to 8 digits)"
+                value={draft.code}
+                onChangeText={(code) => setDraft({ ...draft, code: code.replace(/\D/g, '') })}
+                keyboardType="number-pad"
+                maxLength={8}
+              />
+            </View>
+          )}
           <Text style={styles.pickLabel}>Video or picture to show</Text>
           {config.videos.length === 0 ? (
             <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Media tab first.</Text>
@@ -105,12 +122,14 @@ export function CornersTab() {
           return (
             <Pressable
               key={key}
-              onPress={() => setDraft({ corner: key, code: link?.code ?? '', videoId: link?.videoId ?? null })}
+              onPress={() =>
+                setDraft({ corner: key, code: link?.code ?? '', videoId: link?.videoId ?? null, codeRequired: !!link?.codeRequired })
+              }
               style={ui.row}
             >
               <View style={ui.rowMain}>
                 <Text style={ui.rowTitle}>{name}</Text>
-                <Text style={[ui.rowSub, ui.mono]}>{link ? `Code ${link.code}` : 'Not set up'}</Text>
+                <Text style={[ui.rowSub, ui.mono]}>{!link ? 'Not set up' : link.codeRequired ? `Code ${link.code}` : 'No code: tap to show'}</Text>
               </View>
               {!link ? (
                 <Text style={ui.muted}>Off</Text>
@@ -139,6 +158,8 @@ const styles = StyleSheet.create({
   },
   panelTitle: { color: colors.accent, fontSize: 22, fontWeight: '700', marginBottom: spacing.sm },
   codeField: { width: 240 },
+  toggle: { flexDirection: 'row', gap: spacing.sm },
+  gap: { marginBottom: spacing.md },
   hint: { marginTop: spacing.md },
   pickLabel: {
     color: colors.tealBright,

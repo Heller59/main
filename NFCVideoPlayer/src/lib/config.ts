@@ -56,10 +56,15 @@ export const CORNERS: { key: Corner; label: string }[] = [
   { key: 'bottomRight', label: 'Bottom right' },
 ];
 
-/** An optional hidden corner: tap it, enter its code, and its video or picture shows. */
+/**
+ * An optional hidden corner: tap it and its video or picture shows. With
+ * codeRequired on, the player must enter its code first.
+ */
 export type CornerLink = {
   code: string;
   videoId: string | null;
+  /** Off (or missing) means a tap shows the content straight away. */
+  codeRequired?: boolean;
 };
 
 export type CornerLinks = Partial<Record<Corner, CornerLink>>;

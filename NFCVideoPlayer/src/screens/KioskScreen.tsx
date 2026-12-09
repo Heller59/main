@@ -118,6 +118,21 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
     [],
   );
 
+  /** A corner with no code shows its content at once (like a card); otherwise it asks for the code. */
+  const openCorner = (corner: Corner) => {
+    const link = config.corners[corner];
+    if (!link) return;
+    if (link.codeRequired) {
+      setPinFor(corner);
+      return;
+    }
+    if (modeRef.current === 'playing' || Date.now() < cooldownUntilRef.current) return;
+    const video = config.videos.find((v) => v.id === link.videoId);
+    if (!video) return;
+    startCooldown();
+    playVideo(video);
+  };
+
   const handleScan = async (uid: string) => {
     const now = Date.now();
     const last = lastScanRef.current;
@@ -223,7 +238,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         </View>
       )}
 
-      {/* Optional hidden corners: tap, enter the code, it plays. Off while something is showing. */}
+      {/* Optional hidden corners: tap (and enter the code, if one is required), it plays. Off while something is showing. */}
       {mode !== 'playing' && !coolingDown && CORNERS.map(({ key }) => {
         const link = config.corners[key];
         if (!link?.videoId || !config.videos.some((v) => v.id === link.videoId)) return null;
@@ -231,7 +246,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
           <Pressable
             key={key}
             style={[styles.corner, styles[key]]}
-            onPress={() => setPinFor(key)}
+            onPress={() => openCorner(key)}
           />
         );
       })}

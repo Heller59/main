@@ -194,13 +194,15 @@ apart.
 ### Hidden corners (Corners tab)
 
 Each corner of the main screen can optionally hide a video or picture. A player
-taps the corner, an **Enter Code** keypad asks for that corner's code, and the
-right code shows the corner's video or picture, just like tapping a card. A wrong code shows "Wrong
-code"; the keypad closes by itself after 30 seconds.
+taps the corner and its video or picture shows straight away, just like tapping
+a card. Each corner has a **Code Required** setting (default **Off**). With it
+on, an **Enter Code** keypad asks for that corner's code first, and the right
+code shows the video or picture. A wrong code shows "Wrong code"; the keypad
+closes by itself after 30 seconds.
 
 1. Tap a corner in the list.
-2. Enter a 4 to 8 digit code and pick the video or picture. Save stays
-   disabled until both are set.
+2. Pick the video or picture. To require a code, turn **Code Required** on and
+   enter a 4 to 8 digit code. Save stays disabled until everything needed is set.
 3. Tap the corner again later to change it, or **Turn off this corner**.
 
 All four corners are available, and a corner that isn't set up does nothing.
