@@ -1,0 +1,84 @@
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Button } from '../components/ui';
+import { CardsTab } from './admin/CardsTab';
+import { SettingsTab } from './admin/SettingsTab';
+import { VideosTab } from './admin/VideosTab';
+import { colors, radius, spacing } from '../theme';
+
+/** Go back to the tap screen if staff walk away and leave this open. */
+const IDLE_EXIT_MS = 5 * 60 * 1000;
+
+const TABS = [
+  { key: 'cards', label: 'Cards', Component: CardsTab },
+  { key: 'videos', label: 'Videos', Component: VideosTab },
+  { key: 'settings', label: 'Settings', Component: SettingsTab },
+] as const;
+
+type TabKey = (typeof TABS)[number]['key'];
+
+export function AdminScreen({ onExit }: { onExit: () => void }) {
+  const insets = useSafeAreaInsets();
+  const [tab, setTab] = useState<TabKey>('cards');
+  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const resetIdle = () => {
+    if (idleTimer.current) clearTimeout(idleTimer.current);
+    idleTimer.current = setTimeout(onExit, IDLE_EXIT_MS);
+  };
+
+  useEffect(() => {
+    resetIdle();
+    return () => {
+      if (idleTimer.current) clearTimeout(idleTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const Active = TABS.find((t) => t.key === tab)!.Component;
+
+  return (
+    <View
+      style={[styles.root, { paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right }]}
+      onTouchStart={resetIdle}
+    >
+      <View style={styles.header}>
+        <Text style={styles.title}>Staff setup</Text>
+        <View style={styles.tabs}>
+          {TABS.map((t) => (
+            <Pressable key={t.key} onPress={() => setTab(t.key)} style={[styles.tab, tab === t.key && styles.tabActive]}>
+              <Text style={[styles.tabText, tab === t.key && styles.tabTextActive]}>{t.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <Button label="Back to tap screen" variant="primary" onPress={onExit} />
+      </View>
+      <ScrollView contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + spacing.xl }]} keyboardShouldPersistTaps="handled">
+        <Active />
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.lg,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  title: { color: colors.accent, fontSize: 22, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
+  tabs: { flex: 1, flexDirection: 'row', gap: spacing.sm },
+  tab: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.sm },
+  tabActive: { backgroundColor: colors.surfaceRaised, borderBottomWidth: 2, borderBottomColor: colors.accent },
+  tabText: { color: colors.textMuted, fontSize: 17, fontWeight: '600' },
+  tabTextActive: { color: colors.accent },
+  body: { padding: spacing.lg },
+});

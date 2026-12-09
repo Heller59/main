@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "NFC Video Player",
+    "slug": "nfc-video-player",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0D10",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.escaperoom.nfcvideoplayer",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0D10",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-video",
+      [
+        "expo-navigation-bar",
+        {
+          "hidden": true
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "owner": "toddmclain",
+    "extra": {
+      "expo-navigation-bar": {
+        "hidden": true
+      },
+      "eas": {
+        "projectId": "4471a8f4-a1d9-44e0-a853-e9c47184761c"
+      }
+    }
+  }
+}

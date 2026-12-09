@@ -19,6 +19,18 @@ app and a native Android app.
 
 ---
 
+## 🎬 NFC Video Player
+
+**React Native (Expo) · Android tablet kiosk**
+
+An escape-room prop: players tap NFC cards on a reader attached to a wall-mounted
+Android tablet, and the tablet plays the video linked to each card. Staff link
+cards to videos in a PIN-protected setup screen.
+
+**[→ Full README](./NFCVideoPlayer/README.md)**
+
+---
+
 ## 🤖 Mentor Chatbot
 
 **.NET 9 (Blazor Server + ASP.NET Minimal API)**

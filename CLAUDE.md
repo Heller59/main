@@ -11,6 +11,7 @@ This repo holds several independent projects that share nothing at build or run 
 | `ChatBotAdmin/`, `ChatBotServer/`, `SampleApplication/` | Mentor Chatbot platform | .NET 9 / .NET 4.8 | `CHATBOT.md` |
 | `orchards-at-greentree/` | The Orchards Trash & Recycling phone app | React Native (Expo SDK 57), iOS + Android | `orchards-at-greentree/README.md` |
 | `DocBot/` | Doc Chatbot homebrew prototype | Python, Ollama, Chroma | `DocBot/README.md` |
+| `NFCVideoPlayer/` | NFC Video Player: escape room card video kiosk (Galaxy Tab A8) | React Native (Expo SDK 58), Android only | `NFCVideoPlayer/README.md` |
 | `docs/` | Static privacy policy and support pages for the phone app's store listings (served by GitHub Pages from `main` `/docs`) | HTML | — |
 
 ## README maintenance
@@ -18,6 +19,7 @@ This repo holds several independent projects that share nothing at build or run 
 The root `README.md` is just an index linking to each project's own README. Keep each project's README current with that project's code:
 
 - **ChatBot**: after any ChatBot code change that affects user-facing behaviour, new capabilities, configuration, architecture, or the embed/deployment workflow, update `CHATBOT.md`. This includes (but is not limited to): new pages or API endpoints, changes to `appsettings.json` keys, changes to the widget embed contract, new rate-limit or kill-switch behaviour, and changes to the processing pipeline.
+- **NFC card videos**: after any change to user-facing behaviour, the hardware setup, the saved config shape, or the build process, update `NFCVideoPlayer/README.md`.
 - **Phone app**: after any change to the app's user-facing behaviour, the `schedule.json` format or validation rules, settings, localization, the release/version process, build configuration, or project layout, update `orchards-at-greentree/README.md`. If a change affects what data the app stores or sends, or how users get support, also update `docs/privacy-policy.html` / `docs/support.html`.
 
 ---
@@ -171,3 +173,22 @@ Scheduled notifications don't reliably fire in Expo Go. Test reminders in a dev 
 
   The app README has the full walkthrough.
 - **Secrets**: never commit signing credentials (`credentials.json`, `credentials/`, `*.jks`). They're gitignored.
+
+---
+
+# NFC Video Player (`NFCVideoPlayer/`)
+
+Android-only kiosk app ("NFC Video Player", Expo project `@toddmclain/nfc-video-player`) for a friend's escape room. A Galaxy Tab A8 is mounted in a wall/box; players tap NFC cards and the tablet plays the linked video full screen, then returns to a "Tap your card" screen.
+
+## Commands
+
+Run from `NFCVideoPlayer/`: `npm run typecheck`, `npx expo-doctor`, `npm run android` (dev build), `npm run android:release`, `eas build --platform android --profile apk`. No test runner. Use `npx expo install` for dependencies.
+
+## Architecture
+
+- **The Tab A8 has no NFC.** Cards are read by a USB keyboard-emulation reader that types the card UID + Enter. `src/components/CardReaderInput.tsx` is a hidden, always-refocusing `TextInput` (`showSoftInputOnFocus={false}`) that collects the keystrokes and also submits after a 300 ms pause. Don't switch to Android NFC APIs (`react-native-nfc-manager`) unless the hardware changes. Only mount one `CardReaderInput` at a time, and never while another text field is in use.
+- **Cards aren't programmed.** Factory UIDs are linked to videos in the app (`CardLink`). UIDs pass through `normalizeUid` before matching.
+- **Config** (`src/lib/config.ts`): one `AppConfig` object in AsyncStorage under `nfcvideos.config.v1`, accessed through `useConfig()` (`src/lib/ConfigContext.tsx`). New fields need a default in `defaultConfig`; `loadConfig` merges saved data over it.
+- **Videos and the tap screen image** (`src/lib/videos.ts`, `src/lib/images.ts`): picked with `expo-document-picker` (`src/lib/pickFile.ts`; it reports the real file name, which `File.pickFileAsync` does not: that only sees a content link like `video:1000…`), copied straight from the content URI with the new `expo-file-system` API (not `/legacy`) into `Paths.document/videos/` and `Paths.document/images/`. Playback uses `expo-video`. The tap screen shows text or an image (`idleDisplay`), falling back to text if the image is missing.
+- **Kiosk**: `App.tsx` keeps the screen awake, hides status/navigation bars and swallows Back. Staff open `AdminScreen` by long-pressing the top-left corner for 3 s and entering the PIN (default `1234`). Admin auto-exits after 5 minutes idle. Colors/spacing come from `src/theme.ts`; the palette matches the escape room's (Lock & Logic) website: navy-charcoal backgrounds, gold primary buttons and headings, teal secondary buttons and labels.
+- `android/` is generated (CNG) and gitignored: change native config through `app.json` and plugins only.
