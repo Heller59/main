@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { CardReaderInput } from '../../components/CardReaderInput';
@@ -8,6 +8,8 @@ import { useConfig } from '../../lib/ConfigContext';
 import { colors, radius, spacing } from '../../theme';
 
 type Draft = AdminCard & { isNew: boolean };
+
+const PIN_REVEAL_MS = 10_000;
 
 /**
  * How staff open the setup screen: a long press in the middle of the screen + PIN, or admin cards.
@@ -23,6 +25,14 @@ export function AccessTab() {
   const [newPin, setNewPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
   const [pinMessage, setPinMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [showPin, setShowPin] = useState(false);
+
+  // A revealed PIN hides itself again after a few seconds.
+  useEffect(() => {
+    if (!showPin) return;
+    const timer = setTimeout(() => setShowPin(false), PIN_REVEAL_MS);
+    return () => clearTimeout(timer);
+  }, [showPin]);
 
   const hasAdminCards = config.adminCards.length > 0;
   const usingCards = config.adminAccess === 'cards';
@@ -124,6 +134,12 @@ export function AccessTab() {
               Still using the default PIN ({DEFAULT_PIN}). Change it before the room opens.
             </Text>
           )}
+          <View style={[styles.inline, styles.gap]}>
+            <Text style={styles.currentPin}>
+              Current PIN: <Text style={ui.mono}>{showPin ? config.pin : '•'.repeat(config.pin.length)}</Text>
+            </Text>
+            <Button label={showPin ? 'Hide' : 'Show'} variant="secondary" onPress={() => setShowPin((v) => !v)} />
+          </View>
           <View style={styles.inline}>
             <View style={styles.pinField}>
               <Field label="New PIN" value={newPin} onChangeText={setNewPin} keyboardType="number-pad" secureTextEntry maxLength={8} />
@@ -208,6 +224,7 @@ const styles = StyleSheet.create({
   gap: { marginBottom: spacing.md },
   ok: { color: colors.success, fontSize: 14 },
   pinField: { width: 180 },
+  currentPin: { color: colors.text, fontSize: 16, marginRight: spacing.sm },
   panel: {
     backgroundColor: colors.surfaceRaised,
     borderRadius: radius.md,

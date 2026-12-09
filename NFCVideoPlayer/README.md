@@ -131,7 +131,8 @@ Staff choose one on the **Admin access** tab; only the chosen one works.
 
 - **Hold middle of screen + PIN**: hold the middle of the screen for 7
   seconds, then enter the staff PIN in the **Staff Access** keypad. The default PIN is **1234**: change it on the Admin
-  access tab. Admin cards do nothing in this mode.
+  access tab, where "Current PIN" shows it as dots (Show reveals it for 10 seconds).
+  Admin cards do nothing in this mode.
 - **Tap an admin card**: tapping any admin card opens the setup screen straight
   away, with no PIN (even while a video is playing). Holding the middle of the
   screen does nothing in this mode.
