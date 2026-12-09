@@ -170,6 +170,8 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 
 ### Behavior details
 
+- While a video or picture shows, a small countdown (minutes:seconds left)
+  sits in the lower-right corner.
 - Once a video or picture is showing, nothing interrupts it: other cards are
   ignored and the corners can't be tapped until it ends. Staff access (admin
   card or the middle long-press) still works.

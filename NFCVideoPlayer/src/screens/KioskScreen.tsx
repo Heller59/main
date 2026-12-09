@@ -31,6 +31,8 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const [message, setMessage] = useState('');
   /** While a picture card/corner is showing (mode 'playing'), its file URI. */
   const [picture, setPicture] = useState<string | null>(null);
+  /** When the current picture goes away (Date.now() ms), for the countdown. */
+  const pictureEndsAtRef = useRef(0);
   /** Which hidden corner's keypad is open: the staff unlock or a video corner. */
   const [pinFor, setPinFor] = useState<'admin' | Corner | null>(null);
   const pinVisible = pinFor !== null;
@@ -119,6 +121,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       player.pause();
       setPicture(videoUri(video));
       changeMode('playing');
+      pictureEndsAtRef.current = Date.now() + pictureSeconds(video) * 1000;
       messageTimerRef.current = setTimeout(() => changeMode('idle'), pictureSeconds(video) * 1000);
       return;
     }
@@ -148,6 +151,18 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         <View style={styles.imageOverlay}>
           <Image source={{ uri: picture }} style={StyleSheet.absoluteFill} resizeMode="contain" />
         </View>
+      )}
+
+      {mode === 'playing' && (
+        <Countdown
+          secondsLeft={() =>
+            picture
+              ? (pictureEndsAtRef.current - Date.now()) / 1000
+              : player.duration > 0
+                ? player.duration - player.currentTime
+                : null
+          }
+        />
       )}
 
       {mode === 'idle' && idleImage ? (
@@ -207,6 +222,32 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
           if (video) playVideo(video);
         }}
       />
+    </View>
+  );
+}
+
+/** Small time-left readout (m:ss) in the lower-right corner while a video or picture shows. */
+function Countdown({ secondsLeft }: { secondsLeft: () => number | null }) {
+  const [text, setText] = useState<string | null>(null);
+  const read = useRef(secondsLeft);
+  read.current = secondsLeft;
+
+  useEffect(() => {
+    const tick = () => {
+      const s = read.current();
+      if (s === null || !Number.isFinite(s)) return setText(null);
+      const total = Math.max(0, Math.ceil(s));
+      setText(`${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`);
+    };
+    tick();
+    const id = setInterval(tick, 250);
+    return () => clearInterval(id);
+  }, []);
+
+  if (text === null) return null;
+  return (
+    <View style={styles.countdown} pointerEvents="none">
+      <Text style={styles.countdownText}>{text}</Text>
     </View>
   );
 }
@@ -273,6 +314,16 @@ const styles = StyleSheet.create({
   middleWrap: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   middle: { width: 240, height: 240 },
   corner: { position: 'absolute', width: 100, height: 100 },
+  countdown: {
+    position: 'absolute',
+    right: spacing.md,
+    bottom: spacing.md,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: 6,
+    backgroundColor: colors.overlay,
+  },
+  countdownText: { color: colors.text, fontSize: 18, fontWeight: '600', fontVariant: ['tabular-nums'] },
   topLeft: { top: 0, left: 0 },
   topRight: { top: 0, right: 0 },
   bottomLeft: { bottom: 0, left: 0 },
