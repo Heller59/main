@@ -178,7 +178,7 @@ Scheduled notifications don't reliably fire in Expo Go. Test reminders in a dev 
 
 # NFC Video Player (`NFCVideoPlayer/`)
 
-Android-only kiosk app ("NFC Video Player", Expo project `@toddmclain/nfc-video-player`) for a friend's escape room. A Galaxy Tab A8 is mounted in a wall/box; players tap NFC cards and the tablet plays the linked video full screen, then returns to a "Tap your card" screen.
+Android-only kiosk app (installed name "Room Kiosk", set in `app.json` `expo.name`; Expo project `@toddmclain/nfc-video-player`) for a friend's escape room. A Galaxy Tab A8 is mounted in a wall/box; players tap NFC cards and the tablet plays the linked video full screen, then returns to a "Tap your card" screen.
 
 ## Commands
 
