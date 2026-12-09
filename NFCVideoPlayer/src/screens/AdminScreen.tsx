@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Application from 'expo-application';
 
 import { Button } from '../components/ui';
+import { buildFlavor } from '../lib/kiosk';
 import { AccessTab } from './admin/AccessTab';
 import { CardsTab } from './admin/CardsTab';
 import { CornersTab } from './admin/CornersTab';
@@ -57,7 +58,8 @@ export function AdminScreen({ onExit, setupRequired }: { onExit: () => void; set
         <View>
           <Text style={styles.title}>Staff setup</Text>
           <Text style={styles.version}>
-            v{Application.nativeApplicationVersion ?? '?'} · build {Application.nativeBuildVersion ?? '?'}
+            v{Application.nativeApplicationVersion ?? '?'} · build {Application.nativeBuildVersion ?? '?'} ·{' '}
+            {buildFlavor === 'kiosk' ? 'KIOSK build' : 'TEST build'}
           </Text>
         </View>
         <View style={styles.tabs}>

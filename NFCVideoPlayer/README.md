@@ -71,8 +71,54 @@ box. Total for the hub, reader and cards: about $53.
    "Pin windows" under Other security settings), with "Ask for PIN before
    unpinning" on. Then open the app, open Recent apps, tap the app's icon and
    choose **Pin this app**. To unpin, hold Back and Recent apps together.
-   Pinning doesn't survive a reboot, so re-pin after a power outage.
+   Pinning doesn't survive a reboot, so re-pin after a power outage. (A
+   tablet set up with the **kiosk build** below doesn't need pinning.)
 5. Turn on Do Not Disturb so notifications don't pop up over videos.
+
+## Two builds: test and kiosk
+
+There are two kinds of APK, both built on Expo (EAS) in the cloud. The setup
+screen header says which one is installed ("TEST build" or "KIOSK build").
+
+| Build | Command | Use it for |
+|---|---|---|
+| **test** | `eas build --platform android --profile test` | Everyday work and testing on the Tab A8. A normal app: no start on power-up, no lock. |
+| **kiosk** | `eas build --platform android --profile kiosk` | The dedicated room tablet. Starts on power-up and locks the tablet to the app (replaces pinning). |
+
+On expo.dev each build is listed under its profile name (test or kiosk), so
+pick the APK by that label. Both install as the same app (Room Kiosk), so one
+tablet has one or the other, not both. The kiosk features do nothing on a
+tablet that hasn't been through the setup below.
+
+### Kiosk tablet setup (one time, new tablet)
+
+Android only lets an app take over a tablet this way when no accounts are on
+it, so do this on a new or factory-reset tablet.
+
+1. Factory reset (or unbox) the tablet. In the setup wizard, connect Wi-Fi if
+   you like but **skip every account** (no Google, no Samsung account).
+2. Turn on Developer options (Settings > About tablet > Software information >
+   tap Build number 7 times) and USB debugging. Connect it to the PC.
+3. Install the **kiosk** APK: `adb install room-kiosk.apk` (the file
+   downloaded from the kiosk build on expo.dev).
+4. Make the app the device owner:
+   `adb shell dpm set-device-owner com.escaperoom.nfcvideoplayer/.KioskAdminReceiver`
+   It should print "Success". If it says accounts exist, remove them (or
+   factory reset) and try again.
+5. Open Room Kiosk once. From then on it is the tablet's home screen: it
+   starts by itself on power-up, the Home/Recents buttons and notification bar
+   are disabled, and the lock screen is skipped.
+6. Do the rest of "Tablet setup" above (battery protection, keyboard, Do Not
+   Disturb), using step 7 below to get to Settings.
+
+7. **Maintenance:** setup screen > Settings > Kiosk mode > **Unlock tablet for
+   maintenance** frees Home and the notification bar until the app is reopened
+   or the tablet restarts (or tap **Lock again**). **Stop kiosk control** hands
+   the tablet back to normal use; turning kiosk mode on again means repeating
+   step 4 on a tablet with no accounts.
+
+Updating a kiosk tablet: install a newer kiosk APK over it with
+`adb install -r`. It keeps its device-owner setup and all cards and videos.
 
 ## Using the app
 
@@ -213,7 +259,8 @@ npm run android                # dev build on a USB-connected tablet (expo run:a
 npm run android:release        # release build installed on the connected tablet
 npm run fix-deps               # expo install --fix
 
-eas build --platform android --profile apk           # installable APK, built in the cloud
+eas build --platform android --profile test          # test APK (Tab A8), built in the cloud
+eas build --platform android --profile kiosk         # kiosk APK (start on power-up), built in the cloud
 eas build --platform android --profile development   # dev-client APK
 ```
 
@@ -243,6 +290,8 @@ folder keeps the old ones.
 | `src/lib/videos.ts` | Importing, locating and deleting video and picture files in app storage. |
 | `src/lib/images.ts` | Importing and deleting the tap screen image in app storage. |
 | `src/theme.ts` | Colors and spacing tokens. |
+| `app.config.js` | Picks the build flavor from `KIOSK_MODE` (set per EAS profile in `eas.json`). |
+| `plugins/withKioskMode.js` | Kiosk build only: device-admin receiver, home-screen intent, lock task on launch, and the `KioskModule` native module (`src/lib/kiosk.ts`). |
 
 Card IDs are normalized (spaces, colons and dashes removed, uppercased) before
 matching. If the reader's output format is changed later (for example hex to

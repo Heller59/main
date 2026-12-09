@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import * as Application from 'expo-application';
 
 import { Button, Field, Section, ui } from '../../components/ui';
 import { useConfig } from '../../lib/ConfigContext';
+import { buildFlavor, kioskNative, type KioskStatus } from '../../lib/kiosk';
 import { deleteImage, imageExists, importImage, imageUri } from '../../lib/images';
 import { colors, radius, spacing } from '../../theme';
 
@@ -140,6 +141,8 @@ export function SettingsTab() {
         </View>
       </Section>
 
+      {buildFlavor === 'kiosk' && <KioskSection />}
+
       <Section title="About">
         <Text style={ui.muted}>
           Version {Application.nativeApplicationVersion ?? 'unknown'} (build {Application.nativeBuildVersion ?? '?'})
@@ -152,6 +155,77 @@ export function SettingsTab() {
         </Text>
       </Section>
     </View>
+  );
+}
+
+/** Kiosk builds only: shows whether the tablet is locked to this app, and lets staff unlock it for maintenance. */
+function KioskSection() {
+  const [status, setStatus] = useState<KioskStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const refresh = useCallback(() => {
+    kioskNative?.getStatus().then(setStatus).catch(() => setStatus(null));
+  }, []);
+  useEffect(refresh, [refresh]);
+
+  const run = async (action: () => Promise<unknown>) => {
+    setBusy(true);
+    try {
+      await action();
+    } catch (e) {
+      Alert.alert('Kiosk mode', String(e));
+    } finally {
+      setBusy(false);
+      setTimeout(refresh, 300);
+    }
+  };
+
+  const confirmRelease = () =>
+    Alert.alert(
+      'Stop kiosk control?',
+      'The tablet stops starting this app on power-up and can be used normally. To turn kiosk mode back on, the device-owner setup from the README has to be done again (on a tablet with no accounts).',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Stop kiosk control', style: 'destructive', onPress: () => run(() => kioskNative!.releaseDeviceOwner()) },
+      ],
+    );
+
+  const native = kioskNative;
+  if (!native) {
+    return (
+      <Section title="Kiosk mode">
+        <Text style={ui.warn}>Kiosk controls are missing from this build.</Text>
+      </Section>
+    );
+  }
+
+  return (
+    <Section title="Kiosk mode">
+      {!status ? (
+        <Text style={ui.muted}>Checking…</Text>
+      ) : !status.deviceOwner ? (
+        <Text style={ui.warn}>
+          Not set up yet: this tablet hasn't made the app its device owner, so it won't start on power-up or lock to the
+          app. See "Kiosk tablet setup" in the README.
+        </Text>
+      ) : (
+        <>
+          <Text style={[ui.muted, styles.gap]}>
+            {status.locked
+              ? 'On: the tablet starts this app on power-up and is locked to it.'
+              : 'Unlocked for maintenance: Home and the notification bar work until the app is reopened or the tablet restarts.'}
+          </Text>
+          <View style={styles.inline}>
+            {status.locked ? (
+              <Button label="Unlock tablet for maintenance" onPress={() => run(() => native.unlock())} disabled={busy} />
+            ) : (
+              <Button label="Lock again" variant="primary" onPress={() => run(() => native.lock())} disabled={busy} />
+            )}
+            <Button label="Stop kiosk control" variant="danger" onPress={confirmRelease} disabled={busy} />
+          </View>
+        </>
+      )}
+    </Section>
   );
 }
 

@@ -7,12 +7,29 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "android": { "buildType": "apk" }
+      "android": {
+        "buildType": "apk"
+      }
     },
-    "apk": {
+    "test": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
-      "autoIncrement": true
+      "android": {
+        "buildType": "apk"
+      },
+      "autoIncrement": true,
+      "env": {
+        "KIOSK_MODE": "0"
+      }
+    },
+    "kiosk": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "autoIncrement": true,
+      "env": {
+        "KIOSK_MODE": "1"
+      }
     }
   }
 }
