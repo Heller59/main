@@ -100,8 +100,8 @@ export function SettingsTab() {
               </View>
             </View>
             <Text style={ui.muted}>
-              Best size: 1920 × 1200 pixels (landscape), PNG or JPG. "Show whole image" adds black bars if the shape
-              doesn't match; "Fill screen" crops the edges instead.
+              Best size: 1920 × 1200 pixels (landscape), PNG or JPG. "Fit Image" adds black bars if the shape
+              doesn't match; "Fill Screen" crops the edges instead.
             </Text>
             {!hasImage && <Text style={ui.warn}>Until an image is chosen, the main screen shows the text below.</Text>}
           </View>
