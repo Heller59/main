@@ -4,6 +4,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 
 import { CardReaderInput } from '../components/CardReaderInput';
 import { PinPad } from '../components/PinPad';
+import { CORNERS, type Corner, type Video } from '../lib/config';
 import { useConfig } from '../lib/ConfigContext';
 import { imageExists, imageUri } from '../lib/images';
 import { videoExists, videoUri } from '../lib/videos';
@@ -21,12 +22,15 @@ type Mode = 'idle' | 'playing' | 'message';
  * then returns to the "tap your card" screen. Staff open the admin screen
  * either by holding the top-left corner for 3 seconds and entering the PIN, or
  * by tapping an admin card, depending on config.adminAccess (never both).
+ * Other corners can each hold a code that plays a video (config.corners).
  */
 export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const { config } = useConfig();
   const [mode, setMode] = useState<Mode>('idle');
   const [message, setMessage] = useState('');
-  const [pinVisible, setPinVisible] = useState(false);
+  /** Which hidden corner's keypad is open: the staff unlock or a video corner. */
+  const [pinFor, setPinFor] = useState<'admin' | Corner | null>(null);
+  const pinVisible = pinFor !== null;
   const modeRef = useRef<Mode>('idle');
   const lastScanRef = useRef({ uid: '', at: 0 });
   const messageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -97,7 +101,14 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       showMessage(config.unknownCardMessage);
       return;
     }
+    await playVideo(video);
+  };
 
+  const playVideo = async (video: Video) => {
+    if (!videoExists(video)) {
+      showMessage('This video could not be played');
+      return;
+    }
     clearMessageTimer();
     changeMode('playing');
     try {
@@ -136,25 +147,44 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         )
       )}
 
-      {/* Hidden staff entry: hold the top-left corner (corner mode only). */}
-      {config.adminAccess === 'corner' && (
-        <Pressable
-          style={styles.adminCorner}
-          delayLongPress={ADMIN_HOLD_MS}
-          onLongPress={() => setPinVisible(true)}
-        />
-      )}
+      {/* Hidden corners: top left is the staff unlock in corner mode; others can play videos. */}
+      {CORNERS.map(({ key }) => {
+        const isAdmin = key === 'topLeft' && config.adminAccess === 'corner';
+        const link = config.corners[key];
+        const active = isAdmin || (!!link?.videoId && config.videos.some((v) => v.id === link.videoId));
+        if (!active) return null;
+        return (
+          <Pressable
+            key={key}
+            style={[styles.corner, styles[key]]}
+            delayLongPress={ADMIN_HOLD_MS}
+            onLongPress={() => {
+              if (!isAdmin && modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
+              setPinFor(isAdmin ? 'admin' : key);
+            }}
+          />
+        );
+      })}
 
       {!pinVisible && <CardReaderInput onScan={handleScan} />}
 
       <PinPad
         visible={pinVisible}
-        pin={config.pin}
-        onCancel={() => setPinVisible(false)}
+        pin={pinFor === 'admin' ? config.pin : (pinFor && config.corners[pinFor]?.code) || config.pin}
+        title={pinFor === 'admin' ? 'Staff PIN' : 'Enter code'}
+        errorText={pinFor === 'admin' ? 'Wrong PIN' : 'Wrong code'}
+        onCancel={() => setPinFor(null)}
         onSuccess={() => {
-          setPinVisible(false);
-          player.pause();
-          onOpenAdmin();
+          const target = pinFor;
+          setPinFor(null);
+          if (target === 'admin') {
+            player.pause();
+            onOpenAdmin();
+            return;
+          }
+          const link = target && config.corners[target];
+          const video = link && config.videos.find((v) => v.id === link.videoId);
+          if (video) playVideo(video);
         }}
       />
     </View>
@@ -220,5 +250,9 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 48, fontWeight: '700', textAlign: 'center' },
   subtitle: { color: colors.textMuted, fontSize: 24, marginTop: spacing.md, textAlign: 'center' },
   message: { color: colors.text, fontSize: 40, fontWeight: '600', textAlign: 'center' },
-  adminCorner: { position: 'absolute', top: 0, left: 0, width: 100, height: 100 },
+  corner: { position: 'absolute', width: 100, height: 100 },
+  topLeft: { top: 0, left: 0 },
+  topRight: { top: 0, right: 0 },
+  bottomLeft: { bottom: 0, left: 0 },
+  bottomRight: { bottom: 0, right: 0 },
 });

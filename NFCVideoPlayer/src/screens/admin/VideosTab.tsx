@@ -36,10 +36,12 @@ export function VideosTab() {
   };
 
   const confirmDelete = (video: Video) => {
-    const used = config.cards.filter((c) => c.videoId === video.id).length;
+    const used =
+      config.cards.filter((c) => c.videoId === video.id).length +
+      Object.values(config.corners).filter((c) => c?.videoId === video.id).length;
     Alert.alert(
       `Delete "${video.name}"?`,
-      used ? `${used} card(s) use this video and will play nothing until you pick another.` : undefined,
+      used ? `${used} card(s) or corner(s) use this video and will play nothing until you pick another.` : undefined,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -51,6 +53,9 @@ export function VideosTab() {
               ...c,
               videos: c.videos.filter((v) => v.id !== video.id),
               cards: c.cards.map((card) => (card.videoId === video.id ? { ...card, videoId: null } : card)),
+              corners: Object.fromEntries(
+                Object.entries(c.corners).map(([k, v]) => [k, v && v.videoId === video.id ? { ...v, videoId: null } : v]),
+              ),
             }));
           },
         },
@@ -73,7 +78,9 @@ export function VideosTab() {
         {config.videos.length === 0 && <Text style={ui.muted}>No videos imported yet.</Text>}
         {config.videos.map((video) => {
           const size = videoSizeMb(video);
-          const used = config.cards.filter((c) => c.videoId === video.id).length;
+          const used =
+      config.cards.filter((c) => c.videoId === video.id).length +
+      Object.values(config.corners).filter((c) => c?.videoId === video.id).length;
           if (renaming?.id === video.id) {
             return (
               <View key={video.id} style={ui.row}>

@@ -10,13 +10,14 @@ type Props = {
   /** The PIN to check against. */
   pin: string;
   title?: string;
+  errorText?: string;
   onSuccess: () => void;
   onCancel: () => void;
 };
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'];
 
-export function PinPad({ visible, pin, title = 'Staff PIN', onSuccess, onCancel }: Props) {
+export function PinPad({ visible, pin, title = 'Staff PIN', errorText = 'Wrong PIN', onSuccess, onCancel }: Props) {
   const [entry, setEntry] = useState('');
   const [error, setError] = useState(false);
 
@@ -56,7 +57,7 @@ export function PinPad({ visible, pin, title = 'Staff PIN', onSuccess, onCancel 
               <View key={i} style={[styles.dot, i < entry.length && styles.dotFilled]} />
             ))}
           </View>
-          <Text style={[styles.error, !error && styles.errorHidden]}>Wrong PIN</Text>
+          <Text style={[styles.error, !error && styles.errorHidden]}>{errorText}</Text>
           <View style={styles.grid}>
             {KEYS.map((key) => (
               <Pressable

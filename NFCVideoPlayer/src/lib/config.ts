@@ -29,6 +29,30 @@ export type AdminCard = {
  */
 export type AdminAccess = 'corner' | 'cards';
 
+export type Corner = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
+
+export const CORNERS: { key: Corner; label: string }[] = [
+  { key: 'topLeft', label: 'Top left' },
+  { key: 'topRight', label: 'Top right' },
+  { key: 'bottomLeft', label: 'Bottom left' },
+  { key: 'bottomRight', label: 'Bottom right' },
+];
+
+/**
+ * An optional hidden corner: hold it, enter its code, and its video plays.
+ * Top left is only usable for this when admin access is by card (otherwise it
+ * is the staff unlock).
+ */
+export type CornerLink = {
+  code: string;
+  videoId: string | null;
+};
+
+export type CornerLinks = Partial<Record<Corner, CornerLink>>;
+
+/** Corner codes and the staff PIN: 4 to 8 digits. */
+export const CODE_PATTERN = /^\d{4,8}$/;
+
 export type TapWhilePlaying = 'switch' | 'ignore';
 
 /** What the tap screen shows while waiting for a card. */
@@ -51,6 +75,7 @@ export type AppConfig = {
   tapWhilePlaying: TapWhilePlaying;
   videos: Video[];
   cards: CardLink[];
+  corners: CornerLinks;
 };
 
 export const DEFAULT_PIN = '1234';
@@ -68,6 +93,7 @@ export const defaultConfig: AppConfig = {
   tapWhilePlaying: 'switch',
   videos: [],
   cards: [],
+  corners: {},
 };
 
 const STORAGE_KEY = 'nfcvideos.config.v1';
@@ -93,6 +119,7 @@ export async function loadConfig(): Promise<AppConfig> {
       cards: Array.isArray(saved.cards) ? saved.cards : [],
       adminCards,
       adminAccess,
+      corners: saved.corners && typeof saved.corners === 'object' && !Array.isArray(saved.corners) ? saved.corners : {},
     };
   } catch (e) {
     console.warn('Could not load config, using defaults', e);

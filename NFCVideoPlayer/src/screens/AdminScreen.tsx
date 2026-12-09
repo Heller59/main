@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/ui';
 import { AccessTab } from './admin/AccessTab';
 import { CardsTab } from './admin/CardsTab';
+import { CornersTab } from './admin/CornersTab';
 import { SettingsTab } from './admin/SettingsTab';
 import { VideosTab } from './admin/VideosTab';
 import { colors, radius, spacing } from '../theme';
@@ -15,6 +16,7 @@ const IDLE_EXIT_MS = 5 * 60 * 1000;
 const TABS = [
   { key: 'cards', label: 'Cards', Component: CardsTab },
   { key: 'videos', label: 'Videos', Component: VideosTab },
+  { key: 'corners', label: 'Corners', Component: CornersTab },
   { key: 'settings', label: 'Settings', Component: SettingsTab },
   { key: 'access', label: 'Admin access', Component: AccessTab },
 ] as const;

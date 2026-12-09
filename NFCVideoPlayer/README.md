@@ -137,6 +137,24 @@ plenty for a 10.5" screen and keeps files small.
 Write the label on the card itself (or on a sticker) so staff can tell them
 apart.
 
+### Hidden corners (Corners tab)
+
+Each corner of the tap screen can optionally hide a video. A player holds the
+corner for 3 seconds, a keypad asks for that corner's code, and the right code
+plays the corner's video, just like tapping a card. A wrong code shows "Wrong
+code"; the keypad closes by itself after 30 seconds.
+
+1. Tap a corner in the list.
+2. Enter a 4 to 8 digit code and pick the video. Save stays disabled until
+   both are set.
+3. Tap the corner again later to change it, or **Turn off this corner**.
+
+A corner that isn't set up does nothing. When admin access is **corner + PIN**,
+the top-left corner is the **Administrator unlock** and can't hold a video;
+with **admin cards** it's available like the other three. Deleting a video
+leaves its corners set up but inactive until another video is picked. Corner
+taps follow the "card tapped while a video is playing" setting.
+
 ### Settings tab
 
 - **Tap screen**: what players see while the tablet waits for a card. Choose
@@ -193,10 +211,10 @@ through `app.json` and config plugins.
 |---|---|
 | `App.tsx` | Keeps the screen awake, hides system bars, blocks Back, switches kiosk/admin. |
 | `src/screens/KioskScreen.tsx` | Tap screen and full-screen video player. |
-| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos, Settings and Admin access tabs (`src/screens/admin/`). |
+| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos, Corners, Settings and Admin access tabs (`src/screens/admin/`). |
 | `src/components/CardReaderInput.tsx` | Hidden text field that receives card IDs from the reader. |
 | `src/components/PinPad.tsx` | PIN entry for the staff screen. |
-| `src/lib/config.ts` | Saved settings, cards, admin cards, admin access method and video list (AsyncStorage key `nfcvideos.config.v1`). |
+| `src/lib/config.ts` | Saved settings, cards, admin cards, admin access method, corner codes and video list (AsyncStorage key `nfcvideos.config.v1`). |
 | `src/lib/videos.ts` | Importing, locating and deleting video files in app storage. |
 | `src/lib/images.ts` | Importing and deleting the tap screen image in app storage. |
 | `src/theme.ts` | Colors and spacing tokens. |
