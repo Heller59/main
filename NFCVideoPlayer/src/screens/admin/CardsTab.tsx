@@ -109,13 +109,13 @@ export function CardsTab() {
           <View style={styles.actions}>
             <Button label="Save" variant="primary" onPress={save} disabled={!hasVideo} />
             <Button label="Cancel" onPress={() => setDraft(null)} />
-            {!draft.isNew && <Button label="Remove card" variant="danger" onPress={remove} />}
+            {!draft.isNew && <Button label="Remove Card" variant="danger" onPress={remove} />}
           </View>
         </View>
       ) : (
         <View style={styles.actions}>
           <Button
-            label="Scan a card to add or edit"
+            label="Scan a Card to Add or Edit"
             variant="primary"
             onPress={() => {
               setScanError(null);

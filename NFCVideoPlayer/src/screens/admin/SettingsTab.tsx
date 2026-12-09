@@ -51,12 +51,12 @@ export function SettingsTab() {
       <Section title="Main screen">
         <View style={[styles.inline, styles.gap]}>
           <Button
-            label="Show text"
+            label="Show Text"
             variant={config.idleDisplay === 'text' ? 'primary' : 'secondary'}
             onPress={() => update((c) => ({ ...c, idleDisplay: 'text' }))}
           />
           <Button
-            label="Show an image"
+            label="Show an Image"
             variant={config.idleDisplay === 'image' ? 'primary' : 'secondary'}
             onPress={() => update((c) => ({ ...c, idleDisplay: 'image' }))}
           />
@@ -78,21 +78,21 @@ export function SettingsTab() {
               </View>
               <View style={styles.imageControls}>
                 <Button
-                  label={imageBusy ? 'Copying image…' : hasImage ? 'Replace image' : 'Choose image'}
+                  label={imageBusy ? 'Copying Image…' : hasImage ? 'Replace Image' : 'Choose Image'}
                   variant="primary"
                   onPress={chooseImage}
                   disabled={imageBusy}
                 />
-                {hasImage && <Button label="Remove image" variant="danger" onPress={removeImage} />}
+                {hasImage && <Button label="Remove Image" variant="danger" onPress={removeImage} />}
                 <Text style={[ui.muted, styles.fitLabel]}>How the image fits the screen</Text>
                 <View style={styles.inline}>
                   <Button
-                    label="Show whole image"
+                    label="Show Whole Image"
                     variant={config.idleImageFit === 'contain' ? 'primary' : 'secondary'}
                     onPress={() => update((c) => ({ ...c, idleImageFit: 'contain' }))}
                   />
                   <Button
-                    label="Fill screen"
+                    label="Fill Screen"
                     variant={config.idleImageFit === 'cover' ? 'primary' : 'secondary'}
                     onPress={() => update((c) => ({ ...c, idleImageFit: 'cover' }))}
                   />
@@ -136,7 +136,7 @@ export function SettingsTab() {
           }}
         />
         <View style={styles.inline}>
-          <Button label="Save text" variant="primary" onPress={saveTexts} />
+          <Button label="Save Text" variant="primary" onPress={saveTexts} />
           {textsSaved && <Text style={styles.ok}>Saved.</Text>}
         </View>
       </Section>
@@ -186,7 +186,7 @@ function KioskSection() {
       'The tablet stops starting this app on power-up and can be used normally. To turn kiosk mode back on, the device-owner setup from the README has to be done again (on a tablet with no accounts).',
       [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Stop kiosk control', style: 'destructive', onPress: () => run(() => kioskNative!.releaseDeviceOwner()) },
+        { text: 'Stop Kiosk Control', style: 'destructive', onPress: () => run(() => kioskNative!.releaseDeviceOwner()) },
       ],
     );
 
@@ -217,11 +217,11 @@ function KioskSection() {
           </Text>
           <View style={styles.inline}>
             {status.locked ? (
-              <Button label="Unlock tablet for maintenance" onPress={() => run(() => native.unlock())} disabled={busy} />
+              <Button label="Unlock Tablet for Maintenance" onPress={() => run(() => native.unlock())} disabled={busy} />
             ) : (
-              <Button label="Lock again" variant="primary" onPress={() => run(() => native.lock())} disabled={busy} />
+              <Button label="Lock Again" variant="primary" onPress={() => run(() => native.lock())} disabled={busy} />
             )}
-            <Button label="Stop kiosk control" variant="danger" onPress={confirmRelease} disabled={busy} />
+            <Button label="Stop Kiosk Control" variant="danger" onPress={confirmRelease} disabled={busy} />
           </View>
         </>
       )}

@@ -111,7 +111,7 @@ export function CornersTab() {
             <Button label="Save" variant="primary" onPress={save} disabled={!codeOk || !hasVideo} />
             <Button label="Cancel" onPress={() => setDraft(null)} />
             {config.corners[draft.corner] && (
-              <Button label="Turn off this corner" variant="danger" onPress={() => turnOff(draft.corner)} />
+              <Button label="Turn Off This Corner" variant="danger" onPress={() => turnOff(draft.corner)} />
             )}
           </View>
         </View>

@@ -100,12 +100,12 @@ export function AccessTab() {
       <Section title="How staff open this screen">
         <View style={styles.inline}>
           <Button
-            label="Hold middle of screen + PIN"
+            label="Hold Middle of Screen + PIN"
             variant={config.adminAccess === 'pin' ? 'primary' : 'secondary'}
             onPress={choosePin}
           />
           <Button
-            label="Tap an admin card"
+            label="Tap an Admin Card"
             variant={usingCards ? 'primary' : 'secondary'}
             onPress={chooseCards}
             disabled={!hasAdminCards}
@@ -178,13 +178,13 @@ export function AccessTab() {
             <View style={styles.actions}>
               <Button label="Save" variant="primary" onPress={save} />
               <Button label="Cancel" onPress={() => setDraft(null)} />
-              {!draft.isNew && <Button label="Remove card" variant="danger" onPress={remove} disabled={!canRemove} />}
+              {!draft.isNew && <Button label="Remove Card" variant="danger" onPress={remove} disabled={!canRemove} />}
             </View>
           </View>
         ) : (
           <View style={styles.actions}>
             <Button
-              label="Scan an admin card to add or edit"
+              label="Scan an Admin Card to Add or Edit"
               variant="primary"
               onPress={() => {
                 setScanError(null);
