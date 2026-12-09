@@ -1,12 +1,14 @@
 # NFC Video Player
 
 An Android kiosk app for an escape room. Players are handed NFC cards. When a
-card touches the reader (or a player taps a hidden corner and enters its
-code), the tablet plays the linked video or shows the linked picture, full
+card touches the reader (or a player taps a hidden corner, entering its code
+if one is required), the tablet plays the linked video or shows the linked picture, full
 screen, then goes back to a "Tap your card" screen (text or a custom image).
 
-On the tablet the app is installed as **Room Kiosk** (icon: a tablet with a
-finger tapping the middle). Built with Expo (SDK 58) / React Native, for a Samsung Galaxy Tab A8 mounted in
+**Demo video:** [Room Kiosk on YouTube](https://youtu.be/hWoT9eW7Xzk)
+
+On the tablet the app is installed as **Room Kiosk** (icon: a hand tapping a
+tablet). Built with Expo (SDK 58) / React Native, for a Samsung Galaxy Tab A8 mounted in
 a wall or prop box.
 
 ## How it works
