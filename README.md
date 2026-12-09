@@ -23,9 +23,12 @@ app and a native Android app.
 
 **React Native (Expo) · Android tablet kiosk**
 
-An escape-room prop: players tap NFC cards on a reader attached to a wall-mounted
-Android tablet, and the tablet plays the video linked to each card. Staff link
-cards to videos in a PIN-protected setup screen.
+An escape-room prop ("Room Kiosk"): players tap NFC cards on a reader attached
+to a wall-mounted Android tablet, or tap hidden corners of the screen, and the
+tablet plays the linked video or shows the linked picture. Staff set it up in a
+hidden setup screen opened with a PIN or an admin card.
+
+**[▶ Watch the demo video](https://youtu.be/hWoT9eW7Xzk)**
 
 **[→ Full README](./NFCVideoPlayer/README.md)**
 
