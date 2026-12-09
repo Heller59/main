@@ -64,6 +64,8 @@ box. Total for the hub, reader and cards: about $53.
    on-screen keyboard when it sees a hardware keyboard, and the reader counts
    as one. Turn on Settings > General management > Physical keyboard > Show
    on-screen keyboard, or staff can't type card labels or the PIN in setup.
+   The app keeps that keyboard hidden on launch and on the tap screen; it
+   only appears when staff tap a text field in setup.
 3. **Screen timeout** doesn't matter: the app keeps the screen on while open.
    Set brightness to a comfortable fixed level and turn off adaptive brightness.
 4. **App pinning** (keeps players in the app). Settings > Security and privacy >

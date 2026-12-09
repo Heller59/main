@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { StyleSheet, TextInput, type TextInputInstance } from 'react-native';
+import { AppState, Keyboard, StyleSheet, TextInput, type TextInputInstance } from 'react-native';
 
 import { normalizeUid } from '../lib/config';
 
@@ -41,12 +41,21 @@ export function CardReaderInput({ onScan }: Props) {
     if (uid.length >= MIN_UID_LENGTH) onScanRef.current(uid);
   };
 
-  // Keep focus. Anything that steals it (a tap, a dialog) gets it taken back.
+  // Take focus on mount (not with autoFocus, which pops the on-screen keyboard
+  // on Android despite showSoftInputOnFocus) and keep it. Anything that steals
+  // it (a tap, a dialog) gets it taken back.
   useEffect(() => {
+    inputRef.current?.focus();
+    Keyboard.dismiss();
     const interval = setInterval(() => {
       if (!inputRef.current?.isFocused()) inputRef.current?.focus();
     }, 1000);
+    // Coming back to the front can bring the keyboard up again.
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') Keyboard.dismiss();
+    });
     return () => {
+      sub.remove();
       clearInterval(interval);
       clearTimer();
     };
@@ -55,7 +64,6 @@ export function CardReaderInput({ onScan }: Props) {
   return (
     <TextInput
       ref={inputRef}
-      autoFocus
       showSoftInputOnFocus={false}
       caretHidden
       autoCorrect={false}

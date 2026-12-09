@@ -28,7 +28,8 @@
           "hidden": true
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "./plugins/withHiddenKeyboard"
     ],
     "owner": "toddmclain",
     "extra": {
