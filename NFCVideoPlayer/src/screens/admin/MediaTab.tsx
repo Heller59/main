@@ -94,7 +94,7 @@ export function MediaTab() {
       <Text style={[ui.muted, styles.hint]}>
         Copy videos and pictures to the tablet first (USB cable, Google Drive, etc.), then import them here. The app
         keeps its own copy, so you can delete the original afterwards. MP4 (H.264) plays most reliably. Pictures show
-        full screen for the number of seconds set on each one (10 by default), then the tap screen comes back.
+        full screen for the number of seconds set on each one (10 by default), then the main screen comes back.
       </Text>
 
       <Section title={`Videos and pictures (${config.videos.length})`}>

@@ -103,7 +103,7 @@ export function SettingsTab() {
               Best size: 1920 × 1200 pixels (landscape), PNG or JPG. "Show whole image" adds black bars if the shape
               doesn't match; "Fill screen" crops the edges instead.
             </Text>
-            {!hasImage && <Text style={ui.warn}>Until an image is chosen, the tap screen shows the text below.</Text>}
+            {!hasImage && <Text style={ui.warn}>Until an image is chosen, the main screen shows the text below.</Text>}
           </View>
         ) : null}
 
@@ -149,9 +149,9 @@ export function SettingsTab() {
         </Text>
         <Text style={ui.muted}>
           {config.adminAccess === 'cards'
-            ? 'To open this screen from the tap screen, tap an admin card.'
-            : 'To open this screen from the tap screen, hold the middle of the screen for 7 seconds and enter the PIN.'}{' '}
-          Change this on the Admin access tab.
+            ? 'To open this screen from the main screen, tap an admin card.'
+            : 'To open this screen from the main screen, hold the middle of the screen for 7 seconds and enter the PIN.'}{' '}
+          Change this on the Admin tab.
         </Text>
       </Section>
     </View>

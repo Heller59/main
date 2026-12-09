@@ -9,7 +9,7 @@ import { colors, radius, spacing } from '../../theme';
 type Draft = CornerLink & { corner: Corner };
 
 /**
- * Optional hidden corners on the tap screen. Tapping a set-up corner asks for
+ * Optional hidden corners on the main screen. Tapping a set-up corner asks for
  * its code; the right code shows its video or picture, like a card.
  */
 export function CornersTab() {
@@ -45,7 +45,7 @@ export function CornersTab() {
   return (
     <View>
       <Text style={[ui.muted, styles.intro]}>
-        Each corner of the tap screen can hide a video or picture. Players tap the corner, enter its code, and it
+        Each corner of the main screen can hide a video or picture. Players tap the corner, enter its code, and it
         shows, just like a card. Corners are optional: one that isn't set up does nothing.
       </Text>
 
@@ -63,7 +63,7 @@ export function CornersTab() {
           </View>
           <Text style={styles.pickLabel}>Video or picture to show</Text>
           {config.videos.length === 0 ? (
-            <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Videos & pictures tab first.</Text>
+            <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Media tab first.</Text>
           ) : (
             <View style={styles.chips}>
               {config.videos.map((v) => {

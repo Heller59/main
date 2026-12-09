@@ -16,22 +16,22 @@ import { colors, radius, spacing } from '../theme';
 const IDLE_EXIT_MS = 5 * 60 * 1000;
 
 const TABS = [
-  { key: 'cards', label: 'Cards', Component: CardsTab },
-  { key: 'media', label: 'Videos & pictures', Component: MediaTab },
+  { key: 'settings', label: 'Main Screen', Component: SettingsTab },
+  { key: 'media', label: 'Media', Component: MediaTab },
   { key: 'corners', label: 'Corners', Component: CornersTab },
-  { key: 'settings', label: 'Settings', Component: SettingsTab },
-  { key: 'access', label: 'Admin access', Component: AccessTab },
+  { key: 'cards', label: 'Cards', Component: CardsTab },
+  { key: 'access', label: 'Admin', Component: AccessTab },
 ] as const;
 
 type TabKey = (typeof TABS)[number]['key'];
 
 /**
  * setupRequired: no admin access method is chosen yet. The screen opens on the
- * Admin access tab and can't be left until one is chosen.
+ * Admin tab and can't be left until one is chosen.
  */
 export function AdminScreen({ onExit, setupRequired }: { onExit: () => void; setupRequired: boolean }) {
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<TabKey>(setupRequired ? 'access' : 'cards');
+  const [tab, setTab] = useState<TabKey>(setupRequired ? 'access' : 'settings');
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const resetIdle = () => {
@@ -69,12 +69,12 @@ export function AdminScreen({ onExit, setupRequired }: { onExit: () => void; set
             </Pressable>
           ))}
         </View>
-        <Button label="Back to tap screen" variant="primary" onPress={onExit} disabled={setupRequired} />
+        <Button label="Back to Main Screen" variant="primary" onPress={onExit} disabled={setupRequired} />
       </View>
       {setupRequired && (
         <View style={styles.setupBanner}>
           <Text style={styles.setupText}>
-            First choose how staff will open this setup screen (Admin access tab). The tap screen stays locked until
+            First choose how staff will open this setup screen (Admin tab). The main screen stays locked until
             you do.
           </Text>
         </View>

@@ -26,7 +26,7 @@ export function CardsTab() {
     const adminCard = config.adminCards.find((c) => c.uid === uid);
     if (adminCard) {
       setScanError(
-        `That card is an admin card ("${adminCard.label}"). Use a different card, or remove it on the Admin access tab first.`,
+        `That card is an admin card ("${adminCard.label}"). Use a different card, or remove it on the Admin tab first.`,
       );
       return;
     }
@@ -83,7 +83,7 @@ export function CardsTab() {
           />
           <Text style={styles.pickLabel}>Video or picture to show</Text>
           {config.videos.length === 0 ? (
-            <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Videos & pictures tab first.</Text>
+            <Text style={ui.warn}>Nothing to show yet. Import a video or picture on the Media tab first.</Text>
           ) : (
             <View style={styles.chips}>
               {config.videos.map((v) => {

@@ -64,7 +64,7 @@ box. Total for the hub, reader and cards: about $53.
    on-screen keyboard when it sees a hardware keyboard, and the reader counts
    as one. Turn on Settings > General management > Physical keyboard > Show
    on-screen keyboard, or staff can't type card labels or the PIN in setup.
-   The app keeps that keyboard hidden on launch and on the tap screen; it
+   The app keeps that keyboard hidden on launch and on the main screen; it
    only appears when staff tap a text field in setup.
 3. **Screen timeout** doesn't matter: the app keeps the screen on while open.
    Set brightness to a comfortable fixed level and turn off adaptive brightness.
@@ -113,7 +113,7 @@ it, so do this on a new or factory-reset tablet.
 6. Do the rest of "Tablet setup" above (battery protection, keyboard, Do Not
    Disturb), using step 7 below to get to Settings.
 
-7. **Maintenance:** setup screen > Settings > Kiosk mode > **Unlock tablet for
+7. **Maintenance:** setup screen > Main Screen > Kiosk mode > **Unlock tablet for
    maintenance** frees Home and the notification bar until the app is reopened
    or the tablet restarts (or tap **Lock again**). **Stop kiosk control** hands
    the tablet back to normal use; turning kiosk mode on again means repeating
@@ -127,7 +127,7 @@ Updating a kiosk tablet: install a newer kiosk APK over it with
 ### Staff setup screen
 
 There are two ways to open the setup screen from the "Tap your card" screen.
-Staff choose one on the **Admin access** tab; only the chosen one works.
+Staff choose one on the **Admin** tab; only the chosen one works.
 
 - **Hold middle of screen + PIN**: hold the middle of the screen for 7
   seconds, then enter the staff PIN in the **Staff Access** keypad. The default PIN is **1234**: change it on the Admin
@@ -138,13 +138,13 @@ Staff choose one on the **Admin access** tab; only the chosen one works.
   screen does nothing in this mode.
 
 **First launch.** Until a method is chosen, the app opens straight to the setup
-screen on the Admin access tab, and "Back to tap screen" stays disabled. This
+screen on the Admin tab, and "Back to Main Screen" stays disabled. This
 also happens once on existing tablets after updating to this version.
 
-The setup screen returns to the tap screen by itself after 5 minutes without a
+The setup screen returns to the main screen by itself after 5 minutes without a
 touch.
 
-### Admin cards (Admin access tab)
+### Admin cards (Admin tab)
 
 1. Tap **Scan an admin card to add or edit**, then tap a card on the reader.
 2. Give it a name (e.g. "Manager card") and save. Admin cards don't play a
@@ -157,7 +157,7 @@ Safeguards against locking staff out:
 - While admin cards are in use, the last admin card can't be removed. Add
   another or switch back to the middle of screen + PIN first.
 - A card is either a video card or an admin card, never both: scanning a video
-  card on the Admin access tab (or an admin card on the Cards tab) shows a
+  card on the Admin tab (or an admin card on the Cards tab) shows a
   message instead of adding it.
 - If the saved settings ever say "admin cards" but none exist, the app asks for
   the method again on launch.
@@ -166,7 +166,7 @@ Keep a spare admin card somewhere safe. If every admin card is lost while card
 access is on, the only way back in is clearing the app's data (Settings > Apps
 > Room Kiosk > Storage > Clear data), which erases all cards, videos, pictures and settings.
 
-### Adding videos and pictures (Videos & pictures tab)
+### Adding videos and pictures (Media tab)
 
 1. Copy the files onto the tablet (USB cable to a PC, Google Drive, etc.).
 2. Tap **Import a video** or **Import a picture** and pick the file. The app
@@ -174,7 +174,7 @@ access is on, the only way back in is clearing the app's data (Settings > Apps
 3. Rename it to something staff will recognize, and use **Preview** to check
    it.
 4. For a picture, tap **Seconds** to set how long it stays on screen before
-   the tap screen comes back (1 to 600 seconds, default **10**).
+   the main screen comes back (1 to 600 seconds, default **10**).
 
 MP4 with H.264 video and AAC audio plays most reliably. 1080p or lower is
 plenty for a 10.5" screen and keeps files small. Pictures are shown whole
@@ -193,7 +193,7 @@ apart.
 
 ### Hidden corners (Corners tab)
 
-Each corner of the tap screen can optionally hide a video or picture. A player
+Each corner of the main screen can optionally hide a video or picture. A player
 taps the corner, an **Enter Code** keypad asks for that corner's code, and the
 right code shows the corner's video or picture, just like tapping a card. A wrong code shows "Wrong
 code"; the keypad closes by itself after 30 seconds.
@@ -207,7 +207,7 @@ All four corners are available, and a corner that isn't set up does nothing.
 Deleting a video or picture leaves its corners set up but inactive until
 another is picked. Corners can't be tapped while a video or picture is showing.
 
-### Settings tab
+### Main Screen tab
 
 - **Main screen**: what players see while the tablet waits for a card. Choose
   **Show text** (a title and subtitle you can edit) or **Show an image**. For
@@ -228,7 +228,7 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 - Code keypads (Staff Access and Enter Code): after 3 wrong codes in a row,
   across all keypads combined, entry is blocked for 30 seconds with a
   countdown. A right code resets the count. **Cancel** closes a keypad and goes
-  back to the tap screen; an untouched keypad closes itself after 30 seconds.
+  back to the main screen; an untouched keypad closes itself after 30 seconds.
 - After a card is accepted, other cards and the corners are ignored for 3
   seconds, so two quick taps can't race and start the wrong video. (Admin
   cards still work.)
@@ -238,12 +238,12 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 - An unknown card, a card with nothing assigned, or a missing file shows the
   unknown-card message for 4 seconds.
 - After a video ends, or a picture's seconds run out, the app returns to the
-  tap screen.
+  main screen.
 - The Back button never leaves the app.
 
 ## Development
 
-**Versions.** The setup screen header and Settings > About show the version
+**Versions.** The setup screen header and Main Screen > About show the version
 and build number, e.g. "v1.1.0 · build 12". EAS raises the build number by
 itself on every build (`autoIncrement`, remote version source). Bump
 `expo.version` in `app.json` (1.1.0 → 1.2.0, and so on) for each release you
@@ -269,7 +269,7 @@ eas build --platform android --profile development   # dev-client APK
 
 `expo-video` and the other native modules don't run in Expo Go: use a
 development build. Without a reader you can test card input with any USB or
-Bluetooth keyboard: type an ID and press Enter on the tap screen.
+Bluetooth keyboard: type an ID and press Enter on the main screen.
 
 To install on the tablet over USB, turn on Developer options (Settings > About
 tablet > Software information > tap Build number 7 times), turn on USB
@@ -285,13 +285,13 @@ folder keeps the old ones.
 | Path | What it is |
 |---|---|
 | `App.tsx` | Keeps the screen awake, hides system bars, blocks Back, switches kiosk/admin. |
-| `src/screens/KioskScreen.tsx` | Tap screen and full-screen video player. |
-| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos & pictures, Corners, Settings and Admin access tabs (`src/screens/admin/`). |
+| `src/screens/KioskScreen.tsx` | Main screen and full-screen video player. |
+| `src/screens/AdminScreen.tsx` | Staff setup shell with Main Screen, Media, Corners, Cards and Admin tabs (`src/screens/admin/`). |
 | `src/components/CardReaderInput.tsx` | Hidden text field that receives card IDs from the reader. |
 | `src/components/PinPad.tsx` | PIN entry for the staff screen. |
 | `src/lib/config.ts` | Saved settings, cards, admin cards, admin access method, corner codes and the video and picture list (`videos`; pictures have `kind: "picture"` and `seconds`) (AsyncStorage key `nfcvideos.config.v1`). |
 | `src/lib/videos.ts` | Importing, locating and deleting video and picture files in app storage. |
-| `src/lib/images.ts` | Importing and deleting the tap screen image in app storage. |
+| `src/lib/images.ts` | Importing and deleting the main screen image in app storage. |
 | `src/theme.ts` | Colors and spacing tokens. |
 | `app.config.js` | Picks the build flavor from `KIOSK_MODE` (set per EAS profile in `eas.json`). |
 | `plugins/withKioskMode.js` | Kiosk build only: device-admin receiver, home-screen intent, lock task on launch, and the `KioskModule` native module (`src/lib/kiosk.ts`). |
