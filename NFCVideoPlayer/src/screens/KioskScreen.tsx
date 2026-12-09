@@ -12,6 +12,8 @@ import { colors, spacing } from '../theme';
 
 /** Ignore the same card again within this window (readers can double-read). */
 const SAME_CARD_DEBOUNCE_MS = 2000;
+/** After a card is accepted, ignore other cards and corners this long so two quick taps can't race. */
+const SCAN_COOLDOWN_MS = 3000;
 const MESSAGE_MS = 4000;
 /** Long on purpose, so players don't stumble into the staff keypad. */
 const ADMIN_HOLD_MS = 7000;
@@ -99,6 +101,23 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [player]);
 
+  const cooldownUntilRef = useRef(0);
+  const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** True right after a scan: hides the corners until the cooldown ends. */
+  const [coolingDown, setCoolingDown] = useState(false);
+  const startCooldown = () => {
+    cooldownUntilRef.current = Date.now() + SCAN_COOLDOWN_MS;
+    setCoolingDown(true);
+    if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    cooldownTimerRef.current = setTimeout(() => setCoolingDown(false), SCAN_COOLDOWN_MS);
+  };
+  useEffect(
+    () => () => {
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    },
+    [],
+  );
+
   const handleScan = async (uid: string) => {
     const now = Date.now();
     const last = lastScanRef.current;
@@ -113,6 +132,9 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
     }
     // Nothing interrupts a video or picture once it starts (admin cards above still work).
     if (modeRef.current === 'playing') return;
+    // One card at a time: the first scan wins, and everything else waits out the cooldown.
+    if (now < cooldownUntilRef.current) return;
+    startCooldown();
 
     const card = config.cards.find((c) => c.uid === uid);
     const video = card && config.videos.find((v) => v.id === card.videoId);
@@ -202,7 +224,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       )}
 
       {/* Optional hidden corners: tap, enter the code, it plays. Off while something is showing. */}
-      {mode !== 'playing' && CORNERS.map(({ key }) => {
+      {mode !== 'playing' && !coolingDown && CORNERS.map(({ key }) => {
         const link = config.corners[key];
         if (!link?.videoId || !config.videos.some((v) => v.id === link.videoId)) return null;
         return (

@@ -180,6 +180,9 @@ another is picked. Corners can't be tapped while a video or picture is showing.
   across all keypads combined, entry is blocked for 30 seconds with a
   countdown. A right code resets the count. **Cancel** closes a keypad and goes
   back to the tap screen; an untouched keypad closes itself after 30 seconds.
+- After a card is accepted, other cards and the corners are ignored for 3
+  seconds, so two quick taps can't race and start the wrong video. (Admin
+  cards still work.)
 - The same card tapped again within 2 seconds is ignored (readers can
   double-read).
 - In PIN mode an admin card counts as an unknown card.
@@ -190,6 +193,15 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 - The Back button never leaves the app.
 
 ## Development
+
+**Versions.** The setup screen header and Settings > About show the version
+and build number, e.g. "v1.1.0 · build 12". EAS raises the build number by
+itself on every build (`autoIncrement`, remote version source). Bump
+`expo.version` in `app.json` (1.1.0 → 1.2.0, and so on) for each release you
+hand out.
+
+**CI.** `.github/workflows/nfc-typecheck.yml` runs `npm run typecheck` on
+GitHub for every pull request and push to `main` that touches this folder.
 
 Run from `NFCVideoPlayer/`:
 

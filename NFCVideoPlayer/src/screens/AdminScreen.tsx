@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as Application from 'expo-application';
 
 import { Button } from '../components/ui';
 import { AccessTab } from './admin/AccessTab';
@@ -53,7 +54,12 @@ export function AdminScreen({ onExit, setupRequired }: { onExit: () => void; set
       onTouchStart={resetIdle}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Staff setup</Text>
+        <View>
+          <Text style={styles.title}>Staff setup</Text>
+          <Text style={styles.version}>
+            v{Application.nativeApplicationVersion ?? '?'} · build {Application.nativeBuildVersion ?? '?'}
+          </Text>
+        </View>
         <View style={styles.tabs}>
           {TABS.map((t) => (
             <Pressable key={t.key} onPress={() => setTab(t.key)} style={[styles.tab, tab === t.key && styles.tabActive]}>
@@ -90,6 +96,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
     backgroundColor: colors.surface,
   },
+  version: { color: colors.textMuted, fontSize: 12, marginTop: 2 },
   title: { color: colors.accent, fontSize: 22, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
   tabs: { flex: 1, flexDirection: 'row', gap: spacing.sm },
   tab: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.sm },

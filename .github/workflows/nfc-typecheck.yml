@@ -1,0 +1,40 @@
+# Type-checks the NFC Video Player (Room Kiosk) app whenever a pull request or
+# a push to main changes it. Free and quick (about a minute): no build, no
+# secrets. A red X on the PR means the TypeScript code has an error.
+
+name: NFC Video Player typecheck
+
+on:
+  pull_request:
+    paths:
+      - 'NFCVideoPlayer/**'
+      - '.github/workflows/nfc-typecheck.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'NFCVideoPlayer/**'
+      - '.github/workflows/nfc-typecheck.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: nfc-typecheck-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: NFCVideoPlayer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: NFCVideoPlayer/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck

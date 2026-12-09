@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
-import Constants from 'expo-constants';
+import * as Application from 'expo-application';
 
 import { Button, Field, Section, ui } from '../../components/ui';
 import { useConfig } from '../../lib/ConfigContext';
@@ -141,7 +141,9 @@ export function SettingsTab() {
       </Section>
 
       <Section title="About">
-        <Text style={ui.muted}>Version {Constants.expoConfig?.version ?? 'unknown'}</Text>
+        <Text style={ui.muted}>
+          Version {Application.nativeApplicationVersion ?? 'unknown'} (build {Application.nativeBuildVersion ?? '?'})
+        </Text>
         <Text style={ui.muted}>
           {config.adminAccess === 'cards'
             ? 'To open this screen from the tap screen, tap an admin card.'
