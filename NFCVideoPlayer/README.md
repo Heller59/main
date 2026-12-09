@@ -24,7 +24,7 @@ does, change the link in the app.
 |---|---|
 | Samsung Galaxy Tab A8 | Any Android 10+ tablet works. |
 | USB NFC reader, keyboard-emulation ("HID") mode | Must read **13.56 MHz, ISO 14443A (NTAG / MIFARE)**. Many cheap "RFID readers" are 125 kHz only and won't read these cards. |
-| NFC cards | NTAG213 or NTAG215 PVC cards. |
+| NFC cards | 13.56 MHz PVC cards: MIFARE Classic 1K, NTAG213 or NTAG215 all work. The app only uses each card's fixed factory ID. |
 | USB-C hub with PD pass-through and a USB-A port | The tablet has one USB-C port. The hub lets it charge and use the reader at the same time. |
 | USB-C PD wall charger, 25W or more | Plugs into the hub's PD input. |
 
@@ -37,6 +37,21 @@ Wall charger ──USB-C──> [Hub: PD-in port]
 Test the hub on a desk before mounting anything: with the charger plugged in,
 the tablet should show it's charging **and** a card tap should still type its
 ID (try it in any notes app).
+
+### Shopping list
+
+These parts turn any Android tablet with a USB-C port into a card-reading
+video player. Prices and ratings are from December 2026.
+
+| Item | Price | What it does here |
+|---|---|---|
+| **BUISAMG Small USB-C Hub**, 2-pack | $9.99 ($9.39 with coupon) | Plugs into the tablet's USB-C port. Passes through up to 60W of charging while giving the reader a USB-A port, so the tablet charges and reads cards at the same time. Its data ports are USB 2.0 (480 Mbps), which is plenty for a card reader. The second hub is a spare. 4.3 stars, 29 reviews. |
+| **13.56MHz USB RFID Reader** with 3 cards | $29.99 | Keyboard-emulation reader: tapping a card types the card's ID, so it needs no drivers or app. Works with Android (also Windows, macOS, Linux and Raspberry Pi). The 3 included cards are handy for testing. 4.0 stars, 25 reviews. |
+| **IOLUFEC MIFARE Classic 1K RFID Cards**, 30-pack | $12.99 | Thirty blank 13.56 MHz PVC cards, the same frequency as the reader. Each has a fixed ID that can't be rewritten, which is exactly what the app links to a video. Printable, so they can be themed for the room. 4.7 stars, 33 reviews. |
+| USB-C PD wall charger, 25W or more | (any) | Not included with the hub. Powers the hub, which charges the tablet. Many tablets ship with one that works. |
+
+The reader and cards are the same frequency, so they work together out of the
+box. Total for the hub, reader and cards: about $53.
 
 ## Tablet setup (one time)
 
