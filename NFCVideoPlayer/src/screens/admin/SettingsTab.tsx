@@ -160,7 +160,7 @@ export function SettingsTab() {
         <Text style={ui.muted}>
           {config.adminAccess === 'cards'
             ? 'To open this screen from the tap screen, tap an admin card.'
-            : 'To open this screen from the tap screen, hold the top-left corner for 3 seconds and enter the PIN.'}{' '}
+            : 'To open this screen from the tap screen, hold the middle of the screen for 3 seconds and enter the PIN.'}{' '}
           Change this on the Admin access tab.
         </Text>
       </Section>

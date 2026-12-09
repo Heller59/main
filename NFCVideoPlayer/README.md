@@ -79,12 +79,12 @@ box. Total for the hub, reader and cards: about $53.
 There are two ways to open the setup screen from the "Tap your card" screen.
 Staff choose one on the **Admin access** tab; only the chosen one works.
 
-- **Hold top-left corner + PIN**: hold the top-left corner for 3 seconds, then
-  enter the staff PIN. The default PIN is **1234**: change it on the Admin
+- **Hold middle of screen + PIN**: hold the middle of the screen for 3
+  seconds, then enter the staff PIN in the **Staff Access** keypad. The default PIN is **1234**: change it on the Admin
   access tab. Admin cards do nothing in this mode.
 - **Tap an admin card**: tapping any admin card opens the setup screen straight
-  away, with no PIN (even while a video is playing). The top-left corner does
-  nothing in this mode.
+  away, with no PIN (even while a video is playing). Holding the middle of the
+  screen does nothing in this mode.
 
 **First launch.** Until a method is chosen, the app opens straight to the setup
 screen on the Admin access tab, and "Back to tap screen" stays disabled. This
@@ -104,7 +104,7 @@ Safeguards against locking staff out:
 
 - **Tap an admin card** can't be chosen until at least one admin card exists.
 - While admin cards are in use, the last admin card can't be removed. Add
-  another or switch back to the corner + PIN first.
+  another or switch back to the middle of screen + PIN first.
 - A card is either a video card or an admin card, never both: scanning a video
   card on the Admin access tab (or an admin card on the Cards tab) shows a
   message instead of adding it.
@@ -140,7 +140,7 @@ apart.
 ### Hidden corners (Corners tab)
 
 Each corner of the tap screen can optionally hide a video. A player holds the
-corner for 3 seconds, a keypad asks for that corner's code, and the right code
+corner for 3 seconds, an **Enter Code** keypad asks for that corner's code, and the right code
 plays the corner's video, just like tapping a card. A wrong code shows "Wrong
 code"; the keypad closes by itself after 30 seconds.
 
@@ -149,9 +149,8 @@ code"; the keypad closes by itself after 30 seconds.
    both are set.
 3. Tap the corner again later to change it, or **Turn off this corner**.
 
-A corner that isn't set up does nothing. When admin access is **corner + PIN**,
-the top-left corner is the **Administrator unlock** and can't hold a video;
-with **admin cards** it's available like the other three. Deleting a video
+All four corners are available, and a corner that isn't set up does nothing.
+Deleting a video
 leaves its corners set up but inactive until another video is picked. Corner
 taps follow the "card tapped while a video is playing" setting.
 

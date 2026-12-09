@@ -17,7 +17,7 @@ type Props = {
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'];
 
-export function PinPad({ visible, pin, title = 'Staff PIN', errorText = 'Wrong PIN', onSuccess, onCancel }: Props) {
+export function PinPad({ visible, pin, title = 'Staff Access', errorText = 'Wrong PIN', onSuccess, onCancel }: Props) {
   const [entry, setEntry] = useState('');
   const [error, setError] = useState(false);
 

@@ -10,7 +10,7 @@ import { colors, radius, spacing } from '../../theme';
 type Draft = AdminCard & { isNew: boolean };
 
 /**
- * How staff open the setup screen: the top-left corner + PIN, or admin cards.
+ * How staff open the setup screen: a long press in the middle of the screen + PIN, or admin cards.
  * Guards against lockout: card access can't be chosen without at least one
  * admin card, and the last admin card can't be removed while it's in use.
  */
@@ -64,7 +64,7 @@ export function AccessTab() {
     setDraft(null);
   };
 
-  const chooseCorner = () => update((c) => ({ ...c, adminAccess: 'corner' }));
+  const choosePin = () => update((c) => ({ ...c, adminAccess: 'pin' }));
   const chooseCards = () => {
     if (!hasAdminCards) return;
     update((c) => (c.adminCards.length > 0 ? { ...c, adminAccess: 'cards' } : c));
@@ -90,9 +90,9 @@ export function AccessTab() {
       <Section title="How staff open this screen">
         <View style={styles.inline}>
           <Button
-            label="Hold top-left corner + PIN"
-            variant={config.adminAccess === 'corner' ? 'primary' : 'secondary'}
-            onPress={chooseCorner}
+            label="Hold middle of screen + PIN"
+            variant={config.adminAccess === 'pin' ? 'primary' : 'secondary'}
+            onPress={choosePin}
           />
           <Button
             label="Tap an admin card"
@@ -105,19 +105,19 @@ export function AccessTab() {
         {!hasAdminCards && (
           <Text style={[ui.muted, styles.hint]}>To use admin cards, add at least one admin card below first.</Text>
         )}
-        {config.adminAccess === 'corner' && (
+        {config.adminAccess === 'pin' && (
           <Text style={[ui.muted, styles.hint]}>
-            On the tap screen, hold the top-left corner for 3 seconds, then enter the PIN. Admin cards do nothing.
+            On the tap screen, hold the middle of the screen for 3 seconds, then enter the PIN. Admin cards do nothing.
           </Text>
         )}
         {usingCards && (
           <Text style={[ui.muted, styles.hint]}>
-            On the tap screen, tap any admin card to open this screen straight away. The top-left corner does nothing.
+            On the tap screen, tap any admin card to open this screen straight away. Holding the middle of the screen does nothing.
           </Text>
         )}
       </Section>
 
-      {config.adminAccess === 'corner' && (
+      {config.adminAccess === 'pin' && (
         <Section title="Staff PIN">
           {config.pin === DEFAULT_PIN && (
             <Text style={[ui.warn, styles.gap]}>
@@ -157,7 +157,7 @@ export function AccessTab() {
               onChangeText={(label) => setDraft({ ...draft, label })}
             />
             {!draft.isNew && !canRemove && (
-              <Text style={ui.warn}>This is the only admin card. Add another, or switch to the corner + PIN, before removing it.</Text>
+              <Text style={ui.warn}>This is the only admin card. Add another, or switch to the middle of screen + PIN, before removing it.</Text>
             )}
             <View style={styles.actions}>
               <Button label="Save" variant="primary" onPress={save} />

@@ -11,13 +11,11 @@ type Draft = CornerLink & { corner: Corner };
 /**
  * Optional hidden corners on the tap screen. Holding a set-up corner for 3
  * seconds asks for its code; the right code plays its video, like a card.
- * Top left is the staff unlock when admin access is by corner + PIN.
  */
 export function CornersTab() {
   const { config, update } = useConfig();
   const [draft, setDraft] = useState<Draft | null>(null);
 
-  const adminCorner = config.adminAccess === 'corner';
   const videoName = (id: string | null) => config.videos.find((v) => v.id === id)?.name;
 
   const codeOk = !!draft && CODE_PATTERN.test(draft.code);
@@ -96,17 +94,6 @@ export function CornersTab() {
 
       <Section title="Corners">
         {CORNERS.map(({ key, label: name }) => {
-          if (key === 'topLeft' && adminCorner) {
-            return (
-              <View key={key} style={ui.row}>
-                <View style={ui.rowMain}>
-                  <Text style={ui.rowTitle}>{name}</Text>
-                  <Text style={ui.rowSub}>Hold 3 seconds, then the staff PIN. Change on the Admin access tab.</Text>
-                </View>
-                <Text style={styles.admin}>Administrator unlock</Text>
-              </View>
-            );
-          }
           const link = config.corners[key];
           const video = link && videoName(link.videoId);
           return (
@@ -147,7 +134,6 @@ const styles = StyleSheet.create({
   panelTitle: { color: colors.accent, fontSize: 22, fontWeight: '700', marginBottom: spacing.sm },
   codeField: { width: 240 },
   hint: { marginTop: spacing.md },
-  admin: { color: colors.accent, fontSize: 15, fontWeight: '700' },
   pickLabel: {
     color: colors.tealBright,
     fontSize: 12,

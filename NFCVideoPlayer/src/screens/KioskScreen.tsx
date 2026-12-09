@@ -20,9 +20,9 @@ type Mode = 'idle' | 'playing' | 'message';
 /**
  * The player-facing screen: waits for a card, plays its video full screen,
  * then returns to the "tap your card" screen. Staff open the admin screen
- * either by holding the top-left corner for 3 seconds and entering the PIN, or
- * by tapping an admin card, depending on config.adminAccess (never both).
- * Other corners can each hold a code that plays a video (config.corners).
+ * either by long-pressing the middle of the screen for 3 seconds and entering
+ * the PIN, or by tapping an admin card, depending on config.adminAccess (never both).
+ * Each corner can hold a code that plays a video (config.corners).
  */
 export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const { config } = useConfig();
@@ -147,20 +147,25 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         )
       )}
 
-      {/* Hidden corners: top left is the staff unlock in corner mode; others can play videos. */}
+      {/* Hidden staff entry: long-press the middle of the screen (PIN mode only). */}
+      {config.adminAccess === 'pin' && (
+        <View style={styles.middleWrap} pointerEvents="box-none">
+          <Pressable style={styles.middle} delayLongPress={ADMIN_HOLD_MS} onLongPress={() => setPinFor('admin')} />
+        </View>
+      )}
+
+      {/* Optional hidden corners: hold, enter the corner's code, its video plays. */}
       {CORNERS.map(({ key }) => {
-        const isAdmin = key === 'topLeft' && config.adminAccess === 'corner';
         const link = config.corners[key];
-        const active = isAdmin || (!!link?.videoId && config.videos.some((v) => v.id === link.videoId));
-        if (!active) return null;
+        if (!link?.videoId || !config.videos.some((v) => v.id === link.videoId)) return null;
         return (
           <Pressable
             key={key}
             style={[styles.corner, styles[key]]}
             delayLongPress={ADMIN_HOLD_MS}
             onLongPress={() => {
-              if (!isAdmin && modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
-              setPinFor(isAdmin ? 'admin' : key);
+              if (modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
+              setPinFor(key);
             }}
           />
         );
@@ -171,7 +176,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       <PinPad
         visible={pinVisible}
         pin={pinFor === 'admin' ? config.pin : (pinFor && config.corners[pinFor]?.code) || config.pin}
-        title={pinFor === 'admin' ? 'Staff PIN' : 'Enter code'}
+        title={pinFor === 'admin' ? 'Staff Access' : 'Enter Code'}
         errorText={pinFor === 'admin' ? 'Wrong PIN' : 'Wrong code'}
         onCancel={() => setPinFor(null)}
         onSuccess={() => {
@@ -250,6 +255,8 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 48, fontWeight: '700', textAlign: 'center' },
   subtitle: { color: colors.textMuted, fontSize: 24, marginTop: spacing.md, textAlign: 'center' },
   message: { color: colors.text, fontSize: 40, fontWeight: '600', textAlign: 'center' },
+  middleWrap: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  middle: { width: 240, height: 240 },
   corner: { position: 'absolute', width: 100, height: 100 },
   topLeft: { top: 0, left: 0 },
   topRight: { top: 0, right: 0 },

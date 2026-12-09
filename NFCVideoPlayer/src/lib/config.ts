@@ -23,11 +23,11 @@ export type AdminCard = {
 
 /**
  * How staff open the setup screen from the tap screen.
- * corner: hold the top-left corner, then enter the PIN.
- * cards: tap one of the admin cards (the corner does nothing).
+ * pin: long-press the middle of the tap screen, then enter the staff PIN.
+ * cards: tap one of the admin cards (the middle long-press does nothing).
  * null: not chosen yet; the app opens setup on launch until it is.
  */
-export type AdminAccess = 'corner' | 'cards';
+export type AdminAccess = 'pin' | 'cards';
 
 export type Corner = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 
@@ -38,11 +38,7 @@ export const CORNERS: { key: Corner; label: string }[] = [
   { key: 'bottomRight', label: 'Bottom right' },
 ];
 
-/**
- * An optional hidden corner: hold it, enter its code, and its video plays.
- * Top left is only usable for this when admin access is by card (otherwise it
- * is the staff unlock).
- */
+/** An optional hidden corner: hold it, enter its code, and its video plays. */
 export type CornerLink = {
   code: string;
   videoId: string | null;
@@ -109,7 +105,7 @@ export async function loadConfig(): Promise<AppConfig> {
     const saved = JSON.parse(raw) as Partial<AppConfig>;
     const adminCards = Array.isArray(saved.adminCards) ? saved.adminCards : [];
     let adminAccess: AdminAccess | null =
-      saved.adminAccess === 'corner' || saved.adminAccess === 'cards' ? saved.adminAccess : null;
+      saved.adminAccess === 'pin' || saved.adminAccess === 'cards' ? saved.adminAccess : null;
     // Card access with no admin cards would lock staff out: ask again on launch.
     if (adminAccess === 'cards' && adminCards.length === 0) adminAccess = null;
     return {
