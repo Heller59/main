@@ -140,21 +140,6 @@ export function SettingsTab() {
         </View>
       </Section>
 
-      <Section title="Card tapped while a video is playing">
-        <View style={styles.inline}>
-          <Button
-            label="Switch to the new video"
-            variant={config.tapWhilePlaying === 'switch' ? 'primary' : 'secondary'}
-            onPress={() => update((c) => ({ ...c, tapWhilePlaying: 'switch' }))}
-          />
-          <Button
-            label="Ignore it until the video ends"
-            variant={config.tapWhilePlaying === 'ignore' ? 'primary' : 'secondary'}
-            onPress={() => update((c) => ({ ...c, tapWhilePlaying: 'ignore' }))}
-          />
-        </View>
-      </Section>
-
       <Section title="About">
         <Text style={ui.muted}>Version {Constants.expoConfig?.version ?? 'unknown'}</Text>
         <Text style={ui.muted}>

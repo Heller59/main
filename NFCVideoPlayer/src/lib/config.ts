@@ -67,8 +67,6 @@ export type CornerLinks = Partial<Record<Corner, CornerLink>>;
 /** Corner codes and the staff PIN: 4 to 8 digits. */
 export const CODE_PATTERN = /^\d{4,8}$/;
 
-export type TapWhilePlaying = 'switch' | 'ignore';
-
 /** What the tap screen shows while waiting for a card. */
 export type IdleDisplay = 'text' | 'image';
 
@@ -86,7 +84,6 @@ export type AppConfig = {
   idleTitle: string;
   idleSubtitle: string;
   unknownCardMessage: string;
-  tapWhilePlaying: TapWhilePlaying;
   videos: Video[];
   cards: CardLink[];
   corners: CornerLinks;
@@ -104,7 +101,6 @@ export const defaultConfig: AppConfig = {
   idleTitle: 'Tap your card',
   idleSubtitle: 'Hold your card against the reader',
   unknownCardMessage: 'This card is not recognized',
-  tapWhilePlaying: 'switch',
   videos: [],
   cards: [],
   corners: {},

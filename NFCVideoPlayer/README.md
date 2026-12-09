@@ -155,8 +155,7 @@ code"; the keypad closes by itself after 30 seconds.
 
 All four corners are available, and a corner that isn't set up does nothing.
 Deleting a video or picture leaves its corners set up but inactive until
-another is picked. Corner taps follow the "card tapped while a video is
-playing" setting (a picture on screen counts as playing).
+another is picked. Corners can't be tapped while a video or picture is showing.
 
 ### Settings tab
 
@@ -168,11 +167,12 @@ playing" setting (a picture on screen counts as playing).
   shape doesn't match the screen; **Fill screen** crops the edges instead. If
   image mode is on but no image is chosen, the text is shown.
 - The message for a card that isn't set up (always shown as text).
-- What happens when a card is tapped while a video or picture is showing:
-  switch to the new one (default), or ignore taps until it ends.
 
 ### Behavior details
 
+- Once a video or picture is showing, nothing interrupts it: other cards are
+  ignored and the corners can't be tapped until it ends. Staff access (admin
+  card or the middle long-press) still works.
 - The same card tapped again within 2 seconds is ignored (readers can
   double-read).
 - In PIN mode an admin card counts as an unknown card.

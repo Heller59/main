@@ -96,7 +96,8 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       onOpenAdmin();
       return;
     }
-    if (modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
+    // Nothing interrupts a video or picture once it starts (admin cards above still work).
+    if (modeRef.current === 'playing') return;
 
     const card = config.cards.find((c) => c.uid === uid);
     const video = card && config.videos.find((v) => v.id === card.videoId);
@@ -172,18 +173,15 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         </View>
       )}
 
-      {/* Optional hidden corners: tap, enter the corner's code, its video plays. */}
-      {CORNERS.map(({ key }) => {
+      {/* Optional hidden corners: tap, enter the code, it plays. Off while something is showing. */}
+      {mode !== 'playing' && CORNERS.map(({ key }) => {
         const link = config.corners[key];
         if (!link?.videoId || !config.videos.some((v) => v.id === link.videoId)) return null;
         return (
           <Pressable
             key={key}
             style={[styles.corner, styles[key]]}
-            onPress={() => {
-              if (modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
-              setPinFor(key);
-            }}
+            onPress={() => setPinFor(key)}
           />
         );
       })}
