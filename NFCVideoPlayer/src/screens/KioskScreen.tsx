@@ -18,8 +18,9 @@ type Mode = 'idle' | 'playing' | 'message';
 
 /**
  * The player-facing screen: waits for a card, plays its video full screen,
- * then returns to the "tap your card" screen. Staff open the admin screen by
- * holding the top-left corner for 3 seconds and entering the PIN.
+ * then returns to the "tap your card" screen. Staff open the admin screen
+ * either by holding the top-left corner for 3 seconds and entering the PIN, or
+ * by tapping an admin card, depending on config.adminAccess (never both).
  */
 export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const { config } = useConfig();
@@ -81,6 +82,13 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
     const last = lastScanRef.current;
     lastScanRef.current = { uid, at: now };
     if (uid === last.uid && now - last.at < SAME_CARD_DEBOUNCE_MS) return;
+
+    if (config.adminAccess === 'cards' && config.adminCards.some((c) => c.uid === uid)) {
+      clearMessageTimer();
+      player.pause();
+      onOpenAdmin();
+      return;
+    }
     if (modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
 
     const card = config.cards.find((c) => c.uid === uid);
@@ -128,12 +136,14 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         )
       )}
 
-      {/* Hidden staff entry: hold the top-left corner. */}
-      <Pressable
-        style={styles.adminCorner}
-        delayLongPress={ADMIN_HOLD_MS}
-        onLongPress={() => setPinVisible(true)}
-      />
+      {/* Hidden staff entry: hold the top-left corner (corner mode only). */}
+      {config.adminAccess === 'corner' && (
+        <Pressable
+          style={styles.adminCorner}
+          delayLongPress={ADMIN_HOLD_MS}
+          onLongPress={() => setPinVisible(true)}
+        />
+      )}
 
       {!pinVisible && <CardReaderInput onScan={handleScan} />}
 

@@ -13,11 +13,21 @@ export function CardsTab() {
   const { config, update } = useConfig();
   const [scanning, setScanning] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
+  const [scanError, setScanError] = useState<string | null>(null);
 
   const videoName = (id: string | null) => config.videos.find((v) => v.id === id)?.name;
 
   const onScan = (uid: string) => {
     setScanning(false);
+    // A card is either a video card or an admin card, never both.
+    const adminCard = config.adminCards.find((c) => c.uid === uid);
+    if (adminCard) {
+      setScanError(
+        `That card is an admin card ("${adminCard.label}"). Use a different card, or remove it on the Admin access tab first.`,
+      );
+      return;
+    }
+    setScanError(null);
     const existing = config.cards.find((c) => c.uid === uid);
     setDraft(
       existing
@@ -98,9 +108,17 @@ export function CardsTab() {
         </View>
       ) : (
         <View style={styles.actions}>
-          <Button label="Scan a card to add or edit" variant="primary" onPress={() => setScanning(true)} />
+          <Button
+            label="Scan a card to add or edit"
+            variant="primary"
+            onPress={() => {
+              setScanError(null);
+              setScanning(true);
+            }}
+          />
         </View>
       )}
+      {scanError && <Text style={[ui.warn, styles.error]}>{scanError}</Text>}
 
       <Section title={`Cards (${config.cards.length})`}>
         {sorted.length === 0 && <Text style={ui.muted}>No cards set up yet.</Text>}
@@ -140,6 +158,7 @@ const styles = StyleSheet.create({
   panelTitle: { color: colors.accent, fontSize: 22, fontWeight: '700', marginBottom: spacing.sm },
   uid: { marginBottom: spacing.md },
   hint: { marginTop: spacing.md },
+  error: { marginBottom: spacing.lg },
   pickLabel: {
     color: colors.tealBright,
     fontSize: 12,

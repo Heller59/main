@@ -15,6 +15,20 @@ export type CardLink = {
   videoId: string | null;
 };
 
+/** A card that opens the staff screen instead of playing a video. */
+export type AdminCard = {
+  uid: string;
+  label: string;
+};
+
+/**
+ * How staff open the setup screen from the tap screen.
+ * corner: hold the top-left corner, then enter the PIN.
+ * cards: tap one of the admin cards (the corner does nothing).
+ * null: not chosen yet; the app opens setup on launch until it is.
+ */
+export type AdminAccess = 'corner' | 'cards';
+
 export type TapWhilePlaying = 'switch' | 'ignore';
 
 /** What the tap screen shows while waiting for a card. */
@@ -24,6 +38,8 @@ export type IdleDisplay = 'text' | 'image';
 export type ImageFit = 'contain' | 'cover';
 
 export type AppConfig = {
+  adminAccess: AdminAccess | null;
+  adminCards: AdminCard[];
   pin: string;
   idleDisplay: IdleDisplay;
   /** File name inside the app's images folder (see images.ts), or null if none chosen. */
@@ -40,6 +56,8 @@ export type AppConfig = {
 export const DEFAULT_PIN = '1234';
 
 export const defaultConfig: AppConfig = {
+  adminAccess: null,
+  adminCards: [],
   pin: DEFAULT_PIN,
   idleDisplay: 'text',
   idleImageFileName: null,
@@ -63,11 +81,18 @@ export async function loadConfig(): Promise<AppConfig> {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultConfig;
     const saved = JSON.parse(raw) as Partial<AppConfig>;
+    const adminCards = Array.isArray(saved.adminCards) ? saved.adminCards : [];
+    let adminAccess: AdminAccess | null =
+      saved.adminAccess === 'corner' || saved.adminAccess === 'cards' ? saved.adminAccess : null;
+    // Card access with no admin cards would lock staff out: ask again on launch.
+    if (adminAccess === 'cards' && adminCards.length === 0) adminAccess = null;
     return {
       ...defaultConfig,
       ...saved,
       videos: Array.isArray(saved.videos) ? saved.videos : [],
       cards: Array.isArray(saved.cards) ? saved.cards : [],
+      adminCards,
+      adminAccess,
     };
   } catch (e) {
     console.warn('Could not load config, using defaults', e);

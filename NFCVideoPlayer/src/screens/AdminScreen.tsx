@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '../components/ui';
+import { AccessTab } from './admin/AccessTab';
 import { CardsTab } from './admin/CardsTab';
 import { SettingsTab } from './admin/SettingsTab';
 import { VideosTab } from './admin/VideosTab';
@@ -15,13 +16,18 @@ const TABS = [
   { key: 'cards', label: 'Cards', Component: CardsTab },
   { key: 'videos', label: 'Videos', Component: VideosTab },
   { key: 'settings', label: 'Settings', Component: SettingsTab },
+  { key: 'access', label: 'Admin access', Component: AccessTab },
 ] as const;
 
 type TabKey = (typeof TABS)[number]['key'];
 
-export function AdminScreen({ onExit }: { onExit: () => void }) {
+/**
+ * setupRequired: no admin access method is chosen yet. The screen opens on the
+ * Admin access tab and can't be left until one is chosen.
+ */
+export function AdminScreen({ onExit, setupRequired }: { onExit: () => void; setupRequired: boolean }) {
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<TabKey>('cards');
+  const [tab, setTab] = useState<TabKey>(setupRequired ? 'access' : 'cards');
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const resetIdle = () => {
@@ -53,8 +59,16 @@ export function AdminScreen({ onExit }: { onExit: () => void }) {
             </Pressable>
           ))}
         </View>
-        <Button label="Back to tap screen" variant="primary" onPress={onExit} />
+        <Button label="Back to tap screen" variant="primary" onPress={onExit} disabled={setupRequired} />
       </View>
+      {setupRequired && (
+        <View style={styles.setupBanner}>
+          <Text style={styles.setupText}>
+            First choose how staff will open this setup screen (Admin access tab). The tap screen stays locked until
+            you do.
+          </Text>
+        </View>
+      )}
       <ScrollView contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + spacing.xl }]} keyboardShouldPersistTaps="handled">
         <Active />
       </ScrollView>
@@ -81,4 +95,12 @@ const styles = StyleSheet.create({
   tabText: { color: colors.textMuted, fontSize: 17, fontWeight: '600' },
   tabTextActive: { color: colors.accent },
   body: { padding: spacing.lg },
+  setupBanner: {
+    backgroundColor: colors.surfaceRaised,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.accent,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+  },
+  setupText: { color: colors.accent, fontSize: 16, fontWeight: '600' },
 });

@@ -76,10 +76,44 @@ box. Total for the hub, reader and cards: about $53.
 
 ### Staff setup screen
 
-On the "Tap your card" screen, **hold the top-left corner for 3 seconds**,
-then enter the staff PIN. The default PIN is **1234**: change it on the
-Settings tab. The setup screen returns to the tap screen by itself after 5
-minutes without a touch.
+There are two ways to open the setup screen from the "Tap your card" screen.
+Staff choose one on the **Admin access** tab; only the chosen one works.
+
+- **Hold top-left corner + PIN**: hold the top-left corner for 3 seconds, then
+  enter the staff PIN. The default PIN is **1234**: change it on the Admin
+  access tab. Admin cards do nothing in this mode.
+- **Tap an admin card**: tapping any admin card opens the setup screen straight
+  away, with no PIN (even while a video is playing). The top-left corner does
+  nothing in this mode.
+
+**First launch.** Until a method is chosen, the app opens straight to the setup
+screen on the Admin access tab, and "Back to tap screen" stays disabled. This
+also happens once on existing tablets after updating to this version.
+
+The setup screen returns to the tap screen by itself after 5 minutes without a
+touch.
+
+### Admin cards (Admin access tab)
+
+1. Tap **Scan an admin card to add or edit**, then tap a card on the reader.
+2. Give it a name (e.g. "Manager card") and save. Admin cards don't play a
+   video.
+3. Tap the same card (or its row) later to rename or remove it.
+
+Safeguards against locking staff out:
+
+- **Tap an admin card** can't be chosen until at least one admin card exists.
+- While admin cards are in use, the last admin card can't be removed. Add
+  another or switch back to the corner + PIN first.
+- A card is either a video card or an admin card, never both: scanning a video
+  card on the Admin access tab (or an admin card on the Cards tab) shows a
+  message instead of adding it.
+- If the saved settings ever say "admin cards" but none exist, the app asks for
+  the method again on launch.
+
+Keep a spare admin card somewhere safe. If every admin card is lost while card
+access is on, the only way back in is clearing the app's data (Settings > Apps
+> NFC Video Player > Storage > Clear data), which erases all cards, videos and settings.
 
 ### Adding videos (Videos tab)
 
@@ -115,12 +149,12 @@ apart.
 - The message for a card that isn't set up (always shown as text).
 - What happens when a card is tapped while a video is playing: switch to the
   new video (default), or ignore taps until the video ends.
-- Change the staff PIN.
 
 ### Behavior details
 
 - The same card tapped again within 2 seconds is ignored (readers can
   double-read).
+- In corner mode an admin card counts as an unknown card.
 - An unknown card, a card with no video, or a missing video file shows the
   unknown-card message for 4 seconds.
 - After a video ends, the app returns to the tap screen.
@@ -159,10 +193,10 @@ through `app.json` and config plugins.
 |---|---|
 | `App.tsx` | Keeps the screen awake, hides system bars, blocks Back, switches kiosk/admin. |
 | `src/screens/KioskScreen.tsx` | Tap screen and full-screen video player. |
-| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos and Settings tabs (`src/screens/admin/`). |
+| `src/screens/AdminScreen.tsx` | Staff setup shell with Cards, Videos, Settings and Admin access tabs (`src/screens/admin/`). |
 | `src/components/CardReaderInput.tsx` | Hidden text field that receives card IDs from the reader. |
 | `src/components/PinPad.tsx` | PIN entry for the staff screen. |
-| `src/lib/config.ts` | Saved settings, cards and video list (AsyncStorage key `nfcvideos.config.v1`). |
+| `src/lib/config.ts` | Saved settings, cards, admin cards, admin access method and video list (AsyncStorage key `nfcvideos.config.v1`). |
 | `src/lib/videos.ts` | Importing, locating and deleting video files in app storage. |
 | `src/lib/images.ts` | Importing and deleting the tap screen image in app storage. |
 | `src/theme.ts` | Colors and spacing tokens. |

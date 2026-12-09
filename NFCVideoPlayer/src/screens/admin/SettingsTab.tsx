@@ -3,7 +3,6 @@ import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 
 import { Button, Field, Section, ui } from '../../components/ui';
-import { DEFAULT_PIN } from '../../lib/config';
 import { useConfig } from '../../lib/ConfigContext';
 import { deleteImage, imageExists, importImage, imageUri } from '../../lib/images';
 import { colors, radius, spacing } from '../../theme';
@@ -16,9 +15,6 @@ export function SettingsTab() {
     unknownCardMessage: config.unknownCardMessage,
   });
   const [textsSaved, setTextsSaved] = useState(false);
-  const [newPin, setNewPin] = useState('');
-  const [confirmPin, setConfirmPin] = useState('');
-  const [pinMessage, setPinMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const [imageBusy, setImageBusy] = useState(false);
   const hasImage = imageExists(config.idleImageFileName);
@@ -47,19 +43,6 @@ export function SettingsTab() {
   const saveTexts = () => {
     update((c) => ({ ...c, ...texts }));
     setTextsSaved(true);
-  };
-
-  const savePin = () => {
-    if (!/^\d{4,8}$/.test(newPin)) {
-      setPinMessage({ ok: false, text: 'PIN must be 4 to 8 digits.' });
-    } else if (newPin !== confirmPin) {
-      setPinMessage({ ok: false, text: "The two PINs don't match." });
-    } else {
-      update((c) => ({ ...c, pin: newPin }));
-      setNewPin('');
-      setConfirmPin('');
-      setPinMessage({ ok: true, text: 'PIN changed.' });
-    }
   };
 
   return (
@@ -172,25 +155,14 @@ export function SettingsTab() {
         </View>
       </Section>
 
-      <Section title="Staff PIN">
-        {config.pin === DEFAULT_PIN && (
-          <Text style={[ui.warn, styles.gap]}>Still using the default PIN ({DEFAULT_PIN}). Change it before the room opens.</Text>
-        )}
-        <View style={styles.inline}>
-          <View style={styles.pinField}>
-            <Field label="New PIN" value={newPin} onChangeText={setNewPin} keyboardType="number-pad" secureTextEntry maxLength={8} />
-          </View>
-          <View style={styles.pinField}>
-            <Field label="Confirm PIN" value={confirmPin} onChangeText={setConfirmPin} keyboardType="number-pad" secureTextEntry maxLength={8} />
-          </View>
-          <Button label="Change PIN" variant="primary" onPress={savePin} />
-        </View>
-        {pinMessage && <Text style={pinMessage.ok ? styles.ok : ui.warn}>{pinMessage.text}</Text>}
-      </Section>
-
       <Section title="About">
         <Text style={ui.muted}>Version {Constants.expoConfig?.version ?? 'unknown'}</Text>
-        <Text style={ui.muted}>To open this screen from the tap screen, hold the top-left corner for 3 seconds.</Text>
+        <Text style={ui.muted}>
+          {config.adminAccess === 'cards'
+            ? 'To open this screen from the tap screen, tap an admin card.'
+            : 'To open this screen from the tap screen, hold the top-left corner for 3 seconds and enter the PIN.'}{' '}
+          Change this on the Admin access tab.
+        </Text>
       </Section>
     </View>
   );
@@ -200,7 +172,6 @@ const styles = StyleSheet.create({
   inline: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   ok: { color: colors.success, fontSize: 14 },
   gap: { marginBottom: spacing.md },
-  pinField: { width: 180 },
   imageRow: { flexDirection: 'row', gap: spacing.lg, marginBottom: spacing.md },
   // Same 16:10 shape as the Tab A8 screen, so the preview matches what players see.
   previewBox: {
