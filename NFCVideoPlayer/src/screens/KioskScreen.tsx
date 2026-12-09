@@ -13,6 +13,9 @@ import { colors, spacing } from '../theme';
 /** Ignore the same card again within this window (readers can double-read). */
 const SAME_CARD_DEBOUNCE_MS = 2000;
 /** After a card is accepted, ignore other cards and corners this long so two quick taps can't race. */
+/** How far the finger may wander off the middle area during the staff hold. */
+const HOLD_SLOP = { top: 200, bottom: 200, left: 200, right: 200 };
+
 const SCAN_COOLDOWN_MS = 3000;
 const MESSAGE_MS = 4000;
 /** Long on purpose, so players don't stumble into the staff keypad. */
@@ -40,6 +43,23 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const pictureEndsAtRef = useRef(0);
   /** Which hidden corner's keypad is open: the staff unlock or a video corner. */
   const [pinFor, setPinFor] = useState<'admin' | Corner | null>(null);
+
+  // Staff hold on the middle of the screen. Timed by hand rather than with
+  // onLongPress, which gives up if the finger drifts more than 10 px, and a
+  // finger held for 7 seconds nearly always drifts that much.
+  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startHold = () => {
+    if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = setTimeout(() => {
+      holdTimerRef.current = null;
+      setPinFor('admin');
+    }, ADMIN_HOLD_MS);
+  };
+  const endHold = () => {
+    if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = null;
+  };
+  useEffect(() => endHold, []);
   const pinVisible = pinFor !== null;
   // Shared by the staff keypad and every corner keypad, so switching keypads doesn't reset it.
   const wrongCodesRef = useRef(0);
@@ -234,7 +254,12 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
       {/* Hidden staff entry: long-press the middle of the screen (PIN mode only). */}
       {config.adminAccess === 'pin' && (
         <View style={styles.middleWrap} pointerEvents="box-none">
-          <Pressable style={styles.middle} delayLongPress={ADMIN_HOLD_MS} onLongPress={() => setPinFor('admin')} />
+          <Pressable
+            style={styles.middle}
+            onPressIn={startHold}
+            onPressOut={endHold}
+            pressRetentionOffset={HOLD_SLOP}
+          />
         </View>
       )}
 
