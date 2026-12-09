@@ -97,7 +97,7 @@ export function MediaTab() {
         full screen for the number of seconds set on each one (10 by default), then the main screen comes back.
       </Text>
 
-      <Section title={`Videos and pictures (${config.videos.length})`}>
+      <Section title={`Media (${config.videos.length})`}>
         {config.videos.length === 0 && <Text style={ui.muted}>Nothing imported yet.</Text>}
         {config.videos.map((video) => {
           const size = videoSizeMb(video);
