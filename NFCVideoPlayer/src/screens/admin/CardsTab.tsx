@@ -131,9 +131,16 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     marginBottom: spacing.lg,
   },
-  panelTitle: { color: colors.text, fontSize: 22, fontWeight: '700', marginBottom: spacing.sm },
+  panelTitle: { color: colors.accent, fontSize: 22, fontWeight: '700', marginBottom: spacing.sm },
   uid: { marginBottom: spacing.md },
-  pickLabel: { color: colors.textMuted, fontSize: 13, marginBottom: spacing.xs },
+  pickLabel: {
+    color: colors.tealBright,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+    marginBottom: spacing.xs,
+  },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     paddingVertical: spacing.sm,

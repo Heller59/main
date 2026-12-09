@@ -1,13 +1,21 @@
 // Shared colors and spacing. Use these tokens instead of literal colors.
+// Palette matches the Lock & Logic website: deep navy-charcoal backgrounds,
+// gold primary actions and headings, teal secondary actions and labels.
 export const colors = {
-  background: '#0B0D10',
-  surface: '#161A20',
-  surfaceRaised: '#1F252D',
-  border: '#2C333D',
-  text: '#F2F4F7',
-  textMuted: '#9AA4B2',
-  accent: '#E0A93B',
-  accentText: '#1A1204',
+  background: '#0E161D',
+  surface: '#16222C',
+  surfaceRaised: '#1D2C38',
+  border: '#2B3D4A',
+  text: '#ECEFF2',
+  textMuted: '#A3B1BC',
+  /** Gold: primary buttons ("Book Your Escape"), headings, selection. */
+  accent: '#D4A843',
+  accentText: '#17130A',
+  /** Teal: secondary buttons ("Explore Our Rooms"). */
+  teal: '#0E5E6B',
+  tealText: '#FFFFFF',
+  /** Bright teal: small uppercase labels ("POTTSTOWN, PA"). */
+  tealBright: '#4AAFC0',
   danger: '#E5484D',
   success: '#3FB27F',
   overlay: 'rgba(0, 0, 0, 0.75)',
@@ -22,7 +30,7 @@ export const spacing = {
 };
 
 export const radius = {
-  sm: 6,
+  sm: 8,
   md: 12,
   lg: 20,
 };

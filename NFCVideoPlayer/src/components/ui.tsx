@@ -23,7 +23,7 @@ export function Button({ label, onPress, variant = 'secondary', disabled }: Butt
         disabled && styles.disabled,
       ]}
     >
-      <Text style={[styles.buttonText, variant === 'primary' && styles.primaryText]}>{label}</Text>
+      <Text style={[styles.buttonText, variant === 'primary' && styles.primaryText, variant === 'danger' && styles.dangerText]}>{label}</Text>
     </Pressable>
   );
 }
@@ -74,18 +74,26 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm + 2,
     paddingHorizontal: spacing.md,
     borderRadius: radius.sm,
-    backgroundColor: colors.surfaceRaised,
+    backgroundColor: colors.teal,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.teal,
   },
   primary: { backgroundColor: colors.accent, borderColor: colors.accent },
-  danger: { borderColor: colors.danger },
-  pressed: { opacity: 0.7 },
+  danger: { backgroundColor: 'transparent', borderColor: colors.danger },
+  pressed: { opacity: 0.75 },
   disabled: { opacity: 0.4 },
-  buttonText: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  buttonText: { color: colors.tealText, fontSize: 15, fontWeight: '700' },
   primaryText: { color: colors.accentText },
+  dangerText: { color: colors.danger },
   field: { marginBottom: spacing.md },
-  label: { color: colors.textMuted, fontSize: 13, marginBottom: spacing.xs },
+  label: {
+    color: colors.tealBright,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+    marginBottom: spacing.xs,
+  },
   input: {
     color: colors.text,
     backgroundColor: colors.surface,
@@ -103,5 +111,5 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: spacing.sm,
   },
-  sectionTitle: { color: colors.text, fontSize: 20, fontWeight: '700' },
+  sectionTitle: { color: colors.accent, fontSize: 20, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
 });
