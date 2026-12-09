@@ -26,8 +26,11 @@ export function CardsTab() {
     );
   };
 
+  // A card can only be saved once it points at a video that still exists.
+  const hasVideo = !!draft?.videoId && config.videos.some((v) => v.id === draft.videoId);
+
   const save = () => {
-    if (!draft) return;
+    if (!draft || !hasVideo) return;
     const { isNew: _isNew, ...card } = draft;
     const saved: CardLink = { ...card, label: card.label.trim() || card.uid };
     update((c) => ({
@@ -84,8 +87,11 @@ export function CardsTab() {
               })}
             </View>
           )}
+          {!hasVideo && config.videos.length > 0 && (
+            <Text style={[ui.warn, styles.hint]}>Pick a video for this card before saving.</Text>
+          )}
           <View style={styles.actions}>
-            <Button label="Save" variant="primary" onPress={save} />
+            <Button label="Save" variant="primary" onPress={save} disabled={!hasVideo} />
             <Button label="Cancel" onPress={() => setDraft(null)} />
             {!draft.isNew && <Button label="Remove card" variant="danger" onPress={remove} />}
           </View>
@@ -133,6 +139,7 @@ const styles = StyleSheet.create({
   },
   panelTitle: { color: colors.accent, fontSize: 22, fontWeight: '700', marginBottom: spacing.sm },
   uid: { marginBottom: spacing.md },
+  hint: { marginTop: spacing.md },
   pickLabel: {
     color: colors.tealBright,
     fontSize: 12,

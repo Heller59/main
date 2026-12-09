@@ -82,6 +82,7 @@ plenty for a 10.5" screen and keeps files small.
 
 1. Tap **Scan a card to add or edit**, then tap a card on the reader.
 2. Give it a label (for staff, e.g. "Clue 1") and pick the video it plays.
+   Save stays disabled until a video is picked.
 3. Save. Tap the same card later to edit or remove it.
 
 Write the label on the card itself (or on a sticker) so staff can tell them
