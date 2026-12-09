@@ -176,6 +176,10 @@ another is picked. Corners can't be tapped while a video or picture is showing.
 - Once a video or picture is showing, nothing interrupts it: other cards are
   ignored and the corners can't be tapped until it ends. Staff access (admin
   card or the middle long-press) still works.
+- Code keypads (Staff Access and Enter Code): after 3 wrong codes in a row,
+  across all keypads combined, entry is blocked for 30 seconds with a
+  countdown. A right code resets the count. **Cancel** closes a keypad and goes
+  back to the tap screen; an untouched keypad closes itself after 30 seconds.
 - The same card tapped again within 2 seconds is ignored (readers can
   double-read).
 - In PIN mode an admin card counts as an unknown card.

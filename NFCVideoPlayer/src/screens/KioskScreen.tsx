@@ -15,6 +15,9 @@ const SAME_CARD_DEBOUNCE_MS = 2000;
 const MESSAGE_MS = 4000;
 /** Long on purpose, so players don't stumble into the staff keypad. */
 const ADMIN_HOLD_MS = 7000;
+/** Wrong codes allowed (any keypad, combined) before entry is blocked for LOCKOUT_MS. */
+const MAX_WRONG_CODES = 3;
+const LOCKOUT_MS = 30_000;
 
 type Mode = 'idle' | 'playing' | 'message';
 
@@ -36,6 +39,16 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   /** Which hidden corner's keypad is open: the staff unlock or a video corner. */
   const [pinFor, setPinFor] = useState<'admin' | Corner | null>(null);
   const pinVisible = pinFor !== null;
+  // Shared by the staff keypad and every corner keypad, so switching keypads doesn't reset it.
+  const wrongCodesRef = useRef(0);
+  const [lockedUntil, setLockedUntil] = useState(0);
+  const onWrongCode = () => {
+    wrongCodesRef.current += 1;
+    if (wrongCodesRef.current >= MAX_WRONG_CODES) {
+      wrongCodesRef.current = 0;
+      setLockedUntil(Date.now() + LOCKOUT_MS);
+    }
+  };
   const modeRef = useRef<Mode>('idle');
   const lastScanRef = useRef({ uid: '', at: 0 });
   const messageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -208,8 +221,11 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         pin={pinFor === 'admin' ? config.pin : (pinFor && config.corners[pinFor]?.code) || config.pin}
         title={pinFor === 'admin' ? 'Staff Access' : 'Enter Code'}
         errorText={pinFor === 'admin' ? 'Wrong PIN' : 'Wrong code'}
+        lockedUntil={lockedUntil}
+        onWrong={onWrongCode}
         onCancel={() => setPinFor(null)}
         onSuccess={() => {
+          wrongCodesRef.current = 0;
           const target = pinFor;
           setPinFor(null);
           if (target === 'admin') {
