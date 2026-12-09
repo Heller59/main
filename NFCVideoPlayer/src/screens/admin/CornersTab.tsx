@@ -42,7 +42,7 @@ export function CornersTab() {
   return (
     <View>
       <Text style={[ui.muted, styles.intro]}>
-        Each corner of the tap screen can hide a video. Players hold the corner for 3 seconds, enter its code, and the
+        Each corner of the tap screen can hide a video. Players tap the corner, enter its code, and the
         video plays. Corners are optional: one that isn't set up does nothing.
       </Text>
 

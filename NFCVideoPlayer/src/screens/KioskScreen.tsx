@@ -13,14 +13,15 @@ import { colors, spacing } from '../theme';
 /** Ignore the same card again within this window (readers can double-read). */
 const SAME_CARD_DEBOUNCE_MS = 2000;
 const MESSAGE_MS = 4000;
-const ADMIN_HOLD_MS = 3000;
+/** Long on purpose, so players don't stumble into the staff keypad. */
+const ADMIN_HOLD_MS = 7000;
 
 type Mode = 'idle' | 'playing' | 'message';
 
 /**
  * The player-facing screen: waits for a card, plays its video full screen,
  * then returns to the "tap your card" screen. Staff open the admin screen
- * either by long-pressing the middle of the screen for 3 seconds and entering
+ * either by long-pressing the middle of the screen for 7 seconds and entering
  * the PIN, or by tapping an admin card, depending on config.adminAccess (never both).
  * Each corner can hold a code that plays a video (config.corners).
  */
@@ -154,7 +155,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         </View>
       )}
 
-      {/* Optional hidden corners: hold, enter the corner's code, its video plays. */}
+      {/* Optional hidden corners: tap, enter the corner's code, its video plays. */}
       {CORNERS.map(({ key }) => {
         const link = config.corners[key];
         if (!link?.videoId || !config.videos.some((v) => v.id === link.videoId)) return null;
@@ -162,8 +163,7 @@ export function KioskScreen({ onOpenAdmin }: { onOpenAdmin: () => void }) {
           <Pressable
             key={key}
             style={[styles.corner, styles[key]]}
-            delayLongPress={ADMIN_HOLD_MS}
-            onLongPress={() => {
+            onPress={() => {
               if (modeRef.current === 'playing' && config.tapWhilePlaying === 'ignore') return;
               setPinFor(key);
             }}

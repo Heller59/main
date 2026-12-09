@@ -107,7 +107,7 @@ export function AccessTab() {
         )}
         {config.adminAccess === 'pin' && (
           <Text style={[ui.muted, styles.hint]}>
-            On the tap screen, hold the middle of the screen for 3 seconds, then enter the PIN. Admin cards do nothing.
+            On the tap screen, hold the middle of the screen for 7 seconds, then enter the PIN. Admin cards do nothing.
           </Text>
         )}
         {usingCards && (

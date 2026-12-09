@@ -79,7 +79,7 @@ box. Total for the hub, reader and cards: about $53.
 There are two ways to open the setup screen from the "Tap your card" screen.
 Staff choose one on the **Admin access** tab; only the chosen one works.
 
-- **Hold middle of screen + PIN**: hold the middle of the screen for 3
+- **Hold middle of screen + PIN**: hold the middle of the screen for 7
   seconds, then enter the staff PIN in the **Staff Access** keypad. The default PIN is **1234**: change it on the Admin
   access tab. Admin cards do nothing in this mode.
 - **Tap an admin card**: tapping any admin card opens the setup screen straight
@@ -139,8 +139,8 @@ apart.
 
 ### Hidden corners (Corners tab)
 
-Each corner of the tap screen can optionally hide a video. A player holds the
-corner for 3 seconds, an **Enter Code** keypad asks for that corner's code, and the right code
+Each corner of the tap screen can optionally hide a video. A player taps the
+corner, an **Enter Code** keypad asks for that corner's code, and the right code
 plays the corner's video, just like tapping a card. A wrong code shows "Wrong
 code"; the keypad closes by itself after 30 seconds.
 
