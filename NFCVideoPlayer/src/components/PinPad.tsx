@@ -10,15 +10,40 @@ type Props = {
   /** The PIN to check against. */
   pin: string;
   title?: string;
+  errorText?: string;
+  /** Date.now() ms until which entry is blocked after too many wrong tries (0 = not locked). */
+  lockedUntil?: number;
+  /** Called on each wrong code, so the owner can count tries and set lockedUntil. */
+  onWrong?: () => void;
   onSuccess: () => void;
   onCancel: () => void;
 };
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'];
 
-export function PinPad({ visible, pin, title = 'Staff PIN', onSuccess, onCancel }: Props) {
+export function PinPad({
+  visible,
+  pin,
+  title = 'Staff Access',
+  errorText = 'Wrong PIN',
+  lockedUntil = 0,
+  onWrong,
+  onSuccess,
+  onCancel,
+}: Props) {
   const [entry, setEntry] = useState('');
   const [error, setError] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  const lockLeft = Math.max(0, Math.ceil((lockedUntil - now) / 1000));
+  const locked = visible && lockLeft > 0;
+
+  // Tick once a second while locked, so the wait counts down and the keys come back on their own.
+  useEffect(() => {
+    setNow(Date.now());
+    if (!visible || lockedUntil <= Date.now()) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [visible, lockedUntil]);
 
   useEffect(() => {
     if (!visible) {
@@ -32,6 +57,7 @@ export function PinPad({ visible, pin, title = 'Staff PIN', onSuccess, onCancel 
   }, [visible, entry, onCancel]);
 
   const press = (key: string) => {
+    if (locked) return;
     setError(false);
     if (key === 'C') return setEntry('');
     if (key === '⌫') return setEntry((e) => e.slice(0, -1));
@@ -43,6 +69,7 @@ export function PinPad({ visible, pin, title = 'Staff PIN', onSuccess, onCancel 
     } else {
       setEntry('');
       setError(true);
+      onWrong?.();
     }
   };
 
@@ -56,13 +83,16 @@ export function PinPad({ visible, pin, title = 'Staff PIN', onSuccess, onCancel 
               <View key={i} style={[styles.dot, i < entry.length && styles.dotFilled]} />
             ))}
           </View>
-          <Text style={[styles.error, !error && styles.errorHidden]}>Wrong PIN</Text>
+          <Text style={[styles.error, !error && !locked && styles.errorHidden]}>
+            {locked ? `Too many wrong tries. Try again in ${lockLeft} s.` : errorText}
+          </Text>
           <View style={styles.grid}>
             {KEYS.map((key) => (
               <Pressable
                 key={key}
                 onPress={() => press(key)}
-                style={({ pressed }) => [styles.key, pressed && styles.keyPressed]}
+                disabled={locked}
+                style={({ pressed }) => [styles.key, pressed && styles.keyPressed, locked && styles.keyLocked]}
               >
                 <Text style={styles.keyText}>{key}</Text>
               </Pressable>
@@ -121,6 +151,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   keyPressed: { backgroundColor: colors.border },
+  keyLocked: { opacity: 0.35 },
   keyText: { color: colors.text, fontSize: 26 },
   cancel: { marginTop: spacing.md, padding: spacing.sm },
   cancelText: { color: colors.textMuted, fontSize: 16 },
