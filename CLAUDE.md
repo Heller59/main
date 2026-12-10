@@ -12,6 +12,7 @@ This repo holds several independent projects that share nothing at build or run 
 | `orchards-at-greentree/` | The Orchards Trash & Recycling phone app | React Native (Expo SDK 57), iOS + Android | `orchards-at-greentree/README.md` |
 | `DocBot/` | Doc Chatbot homebrew prototype | Python, Ollama, Chroma | `DocBot/README.md` |
 | `NFCVideoPlayer/` | NFC Video Player: escape room card video kiosk (Galaxy Tab A8) | React Native (Expo SDK 58), Android only | `NFCVideoPlayer/README.md` |
+| `StarTrekRoom/` | Starship escape room: networked LCARS-inspired tablet stations + main viewer (concept stage) | Planned: Node.js + WebSocket server, browser kiosk pages | `StarTrekRoom/README.md` |
 | `docs/` | Static privacy policy and support pages for the phone app's store listings (served by GitHub Pages from `main` `/docs`) | HTML | — |
 
 ## README maintenance
@@ -20,6 +21,7 @@ The root `README.md` is just an index linking to each project's own README. Keep
 
 - **ChatBot**: after any ChatBot code change that affects user-facing behaviour, new capabilities, configuration, architecture, or the embed/deployment workflow, update `CHATBOT.md`. This includes (but is not limited to): new pages or API endpoints, changes to `appsettings.json` keys, changes to the widget embed contract, new rate-limit or kill-switch behaviour, and changes to the processing pipeline.
 - **NFC card videos**: after any change to user-facing behaviour, the hardware setup, the saved config shape, or the build process, update `NFCVideoPlayer/README.md`.
+- **StarTrekRoom**: after any change to stations, the sync protocol, the architecture, or hardware setup, update `StarTrekRoom/README.md`. Styling must stay original and LCARS-inspired: no copied trademarked logos, artwork, fonts or audio.
 - **Phone app**: after any change to the app's user-facing behaviour, the `schedule.json` format or validation rules, settings, localization, the release/version process, build configuration, or project layout, update `orchards-at-greentree/README.md`. If a change affects what data the app stores or sends, or how users get support, also update `docs/privacy-policy.html` / `docs/support.html`.
 
 ---

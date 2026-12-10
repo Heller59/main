@@ -34,6 +34,18 @@ hidden setup screen opened with a PIN or an admin card.
 
 ---
 
+## 🖖 StarTrekRoom
+
+**Node.js + WebSocket · Android tablet kiosks (planned)**
+
+A starship-bridge escape room: four LCARS-inspired tablet stations (Captain,
+Navigation, Engineering, Science) and a main viewer on a big TV, all sharing one
+live story state through a small local game server. Concept stage.
+
+**[→ Full README](./StarTrekRoom/README.md)**
+
+---
+
 ## 🤖 Mentor Chatbot
 
 **.NET 9 (Blazor Server + ASP.NET Minimal API)**
