@@ -19,33 +19,6 @@ app and a native Android app.
 
 ---
 
-## 🎬 NFC Video Player
-
-**React Native (Expo) · Android tablet kiosk**
-
-An escape-room prop ("Room Kiosk"): players tap NFC cards on a reader attached
-to a wall-mounted Android tablet, or tap hidden corners of the screen, and the
-tablet plays the linked video or shows the linked picture. Staff set it up in a
-hidden setup screen opened with a PIN or an admin card.
-
-**[▶ Watch the demo video](https://youtu.be/hWoT9eW7Xzk)**
-
-**[→ Full README](./NFCVideoPlayer/README.md)**
-
----
-
-## 🖖 StarTrekRoom
-
-**Node.js + WebSocket · Android tablet kiosks (planned)**
-
-A starship-bridge escape room: four LCARS-inspired tablet stations (Captain,
-Navigation, Engineering, Science) and a main viewer on a big TV, all sharing one
-live story state through a small local game server. Concept stage.
-
-**[→ Full README](./StarTrekRoom/README.md)**
-
----
-
 ## 🤖 Mentor Chatbot
 
 **.NET 9 (Blazor Server + ASP.NET Minimal API)**
