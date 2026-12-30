@@ -159,7 +159,9 @@ The `production` profile produces an `.aab` for Google Play and a store build fo
 iOS. `eas submit` uses the App Store Connect app ID in `eas.json`, so it runs without
 prompting. For Android it creates a draft release in the closed test (`"track": "alpha"`),
 because EAS can't send Google Play release notes: add them in Play Console, then roll
-the release out. For a sideloadable Android test build, use
+the release out. This needs a Google service account key saved on EAS (none is set up as
+of December 2026); without one, download the `.aab` from the Expo build page and upload
+it in Play Console. For a sideloadable Android test build, use
 `eas build --platform android --profile apk`.
 
 Before a release, `npx expo-doctor` should report every check passing.
