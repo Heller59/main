@@ -166,7 +166,7 @@ Scheduled notifications don't reliably fire in Expo Go. Test reminders in a dev 
 - **Yearly update**:
   1. Add the new year to `schedule.json` (it can hold two years: set `year` to the new one, `startYear` to the old one; drop the oldest year the following fall).
   2. Run `npm run check-schedule`.
-  3. Bump `expo.version` in `app.json` (`YYYY.N.0`). iOS `buildNumber` and Android `versionCode` are handled by EAS remote versioning.
+  3. Bump `expo.version` in `app.json` (`YYYY.N.0`; raise the last number for later updates, e.g. `2027.1.1`). iOS `buildNumber` and Android `versionCode` are handled by EAS remote versioning.
   4. `eas build` + `eas submit`.
 
   The app README has the full walkthrough.

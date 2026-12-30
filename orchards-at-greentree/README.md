@@ -111,7 +111,8 @@ The township publishes the next year's schedule in late fall, while the current
 year still has weeks left. So the file can hold two consecutive years at once:
 `startYear` is the earliest year in the file and `year` is the latest. Append the
 new year's trash, recycling and bulk entries, set `year` to the new year and
-`startYear` to the old one, and update `source`. While both are present the header
+`startYear` to the old one, and update `source` and `holidayScheduleUrl` (the
+township posts each year's schedule at a new address). While both are present the header
 reads "2026-2027 schedule". The following fall, delete the oldest year's entries
 and move `startYear` forward (or drop it once the file holds a single year).
 
@@ -139,10 +140,10 @@ screen naming the problem rather than a white screen.
 
 ### 3. Bump the version and ship
 
-In `app.json`, raise the user-facing version:
+In `app.json`, raise the user-facing version (`2027.1.0`, then `2027.1.1` for the next update):
 
 ```jsonc
-"version": "2027.1.0",        // both platforms
+"version": "2027.1.1",        // both platforms
 ```
 
 You don't need to touch the iOS `buildNumber` or the Android `versionCode`.
@@ -156,7 +157,11 @@ eas submit --platform all
 
 The `production` profile produces an `.aab` for Google Play and a store build for
 iOS. `eas submit` uses the App Store Connect app ID in `eas.json`, so it runs without
-prompting. For a sideloadable Android test build, use
+prompting. For Android it creates a draft release in the closed test (`"track": "alpha"`),
+because EAS can't send Google Play release notes: add them in Play Console, then roll
+the release out. This needs a Google service account key saved on EAS (none is set up as
+of December 2026); without one, download the `.aab` from the Expo build page and upload
+it in Play Console. For a sideloadable Android test build, use
 `eas build --platform android --profile apk`.
 
 Before a release, `npx expo-doctor` should report every check passing.
@@ -198,6 +203,7 @@ SDK 58, whose default image and template already cover this. Check the
   "regularTrashDay": "Thursday",
   "setOutHour": 18,
   "recyclingUrl": "https://www.burlingtoncountynj.gov/345/Recycling",
+  "holidayScheduleUrl": "https://evesham-nj.org/government/forms/public-works/documents/2958-holiday-trash-and-recycling-schedules-2027/file", // changes every year
 
   // Every pickup date, already adjusted for holiday shifts.
   // Add a "note" on any date that moved, and it shows in the app. Add a
@@ -294,8 +300,11 @@ Google Play restricts those permissions to alarm-clock and calendar apps, and a 
 comes back to the foreground. If the app is left open past midnight, they move to
 the new day.
 
-**Settings → About** — regular trash day, bulk pickup zone, and the resident portal
-are tappable, opening the township's and the portal's pages in the browser.
+**Settings → About** — every row is tappable and opens in the browser: Regular Trash
+Collection opens the township's regular collection schedule, Holiday Trash and Recycling
+opens its holiday schedule for the latest year in the file (`holidayScheduleUrl`), Bulk
+Pickup Zone opens the trash zone map, and the others open the county recycling page and
+the resident portal.
 
 ---
 

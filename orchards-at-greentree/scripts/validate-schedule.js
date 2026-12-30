@@ -80,13 +80,16 @@ function checkList(data, key) {
 
 const data = readFile();
 
-for (const field of ['year', 'community', 'township', 'regularTrashDay']) {
+for (const field of ['year', 'community', 'township', 'regularTrashDay', 'holidayScheduleUrl']) {
   if (data[field] === undefined || data[field] === '') err(`"${field}" is required`);
 }
 if (typeof data.year !== 'number') err('"year" must be a number, not a string');
 if (data.startYear !== undefined) {
   if (typeof data.startYear !== 'number') err('"startYear" must be a number, not a string');
   else if (data.startYear > data.year) err('"startYear" must not be later than "year"');
+}
+if (data.holidayScheduleUrl && !data.holidayScheduleUrl.includes(String(data.year))) {
+  warn(`"holidayScheduleUrl" does not mention ${data.year}: is it still last year's link?`);
 }
 const yearCount = data.year - (data.startYear ?? data.year) + 1;
 

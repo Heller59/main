@@ -58,7 +58,9 @@ export interface Strings {
     increaseDays: string;
     decreaseDays: string;
     about: string;
-    regularTrashDay: string;
+    regularTrashCollection: string;
+    holidayTrashRecycling: string;
+    holidayTrashRecyclingValue: string;
     bulkPickupZone: string;
     recyclingWebSite: string;
     recyclingWebSiteValue: string;
@@ -147,8 +149,10 @@ const en: Strings = {
     increaseDays: 'Increase days',
     decreaseDays: 'Decrease days',
     about: 'About',
-    regularTrashDay: 'Regular trash day',
-    bulkPickupZone: 'Bulk pickup zone',
+    regularTrashCollection: 'Regular Trash Collection',
+    holidayTrashRecycling: 'Holiday Trash and Recycling',
+    holidayTrashRecyclingValue: 'Schedules',
+    bulkPickupZone: 'Bulk Pickup Zone',
     recyclingWebSite: 'Recycling Web Site',
     recyclingWebSiteValue: 'Burlington County Recycling',
     hoaPortal: 'Orchards at Greentree',
@@ -241,7 +245,9 @@ const es: Strings = {
     increaseDays: 'Aumentar días',
     decreaseDays: 'Disminuir días',
     about: 'Acerca de',
-    regularTrashDay: 'Día regular de basura',
+    regularTrashCollection: 'Recolección regular de basura',
+    holidayTrashRecycling: 'Basura y reciclaje en días festivos',
+    holidayTrashRecyclingValue: 'Calendarios',
     bulkPickupZone: 'Zona de recolección de voluminosos',
     recyclingWebSite: 'Sitio web de reciclaje',
     recyclingWebSiteValue: 'Burlington County Recycling',

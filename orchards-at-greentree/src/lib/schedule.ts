@@ -42,6 +42,7 @@ export const scheduleMeta = {
   regularTrashDay: raw.regularTrashDay,
   setOutHour: raw.setOutHour,
   recyclingUrl: raw.recyclingUrl,
+  holidayScheduleUrl: raw.holidayScheduleUrl,
   zones: availableZones,
 };
 
