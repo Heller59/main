@@ -296,10 +296,11 @@ Google Play restricts those permissions to alarm-clock and calendar apps, and a 
 comes back to the foreground. If the app is left open past midnight, they move to
 the new day.
 
-**Settings → About** — every row is tappable and opens in the browser: Regular Trash Day
-opens the township's holiday schedule for the latest year in the file
-(`holidayScheduleUrl`), Bulk Pickup Zone opens the trash zone map, and the others open
-the county recycling page and the resident portal.
+**Settings → About** — every row is tappable and opens in the browser: Regular Trash
+Collection opens the township's regular collection schedule, Holiday Trash and Recycling
+opens its holiday schedule for the latest year in the file (`holidayScheduleUrl`), Bulk
+Pickup Zone opens the trash zone map, and the others open the county recycling page and
+the resident portal.
 
 ---
 

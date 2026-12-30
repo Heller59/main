@@ -207,8 +207,18 @@ export default function SettingsScreen({
           <Text style={styles.sectionLabel}>{t.settings.about}</Text>
           <View style={styles.card}>
             <AboutRow
-              label={t.settings.regularTrashDay}
+              label={t.settings.regularTrashCollection}
               value={weekdayLabel}
+              onPress={() =>
+                Linking.openURL(
+                  'https://evesham-nj.org/government/forms/public-works/documents/427-regular-trash-collection-schedule/file',
+                )
+              }
+            />
+            <AboutRow
+              label={t.settings.holidayTrashRecycling}
+              value={t.settings.holidayTrashRecyclingValue}
+              divider
               onPress={() => Linking.openURL(scheduleMeta.holidayScheduleUrl)}
             />
             <AboutRow
