@@ -111,7 +111,8 @@ The township publishes the next year's schedule in late fall, while the current
 year still has weeks left. So the file can hold two consecutive years at once:
 `startYear` is the earliest year in the file and `year` is the latest. Append the
 new year's trash, recycling and bulk entries, set `year` to the new year and
-`startYear` to the old one, and update `source`. While both are present the header
+`startYear` to the old one, and update `source` and `holidayScheduleUrl` (the
+township posts each year's schedule at a new address). While both are present the header
 reads "2026-2027 schedule". The following fall, delete the oldest year's entries
 and move `startYear` forward (or drop it once the file holds a single year).
 
@@ -198,6 +199,7 @@ SDK 58, whose default image and template already cover this. Check the
   "regularTrashDay": "Thursday",
   "setOutHour": 18,
   "recyclingUrl": "https://www.burlingtoncountynj.gov/345/Recycling",
+  "holidayScheduleUrl": "https://evesham-nj.org/government/forms/public-works/documents/2958-holiday-trash-and-recycling-schedules-2027/file", // changes every year
 
   // Every pickup date, already adjusted for holiday shifts.
   // Add a "note" on any date that moved, and it shows in the app. Add a
@@ -294,8 +296,9 @@ Google Play restricts those permissions to alarm-clock and calendar apps, and a 
 comes back to the foreground. If the app is left open past midnight, they move to
 the new day.
 
-**Settings → About** — regular trash day, bulk pickup zone, and the resident portal
-are tappable, opening the township's and the portal's pages in the browser.
+**Settings → About** — every row is tappable and opens in the browser: the township's
+regular trash schedule, the holiday schedule for the latest year in the file, the trash
+zone map, the county recycling page, and the resident portal.
 
 ---
 

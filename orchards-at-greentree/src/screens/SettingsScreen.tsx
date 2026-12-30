@@ -211,16 +211,24 @@ export default function SettingsScreen({
               value={weekdayLabel}
               onPress={() =>
                 Linking.openURL(
-                  'https://evesham-nj.org/government/forms/public-works/documents/972-holiday-trash-and-recycling-schedules/file',
+                  'https://evesham-nj.org/government/forms/public-works/documents/427-regular-trash-collection-schedule/file',
                 )
               }
+            />
+            <AboutRow
+              label={t.settings.holidaySchedule}
+              value={String(scheduleMeta.year)}
+              divider
+              onPress={() => Linking.openURL(scheduleMeta.holidayScheduleUrl)}
             />
             <AboutRow
               label={t.settings.bulkPickupZone}
               value={zoneLabel(settings.zone, locale)}
               divider
               onPress={() =>
-                Linking.openURL('https://evesham-nj.org/public-works-page-list/269-trash-bulk-collection')
+                Linking.openURL(
+                  'https://evesham-nj.org/government/forms/public-works/documents/495-trash-collection-zones/file',
+                )
               }
             />
             <AboutRow

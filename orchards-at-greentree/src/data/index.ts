@@ -35,6 +35,8 @@ export interface ScheduleFile {
   regularTrashDay: string;
   setOutHour: number;
   recyclingUrl: string;
+  /** The township's published holiday schedule for `year`. Changes every year. */
+  holidayScheduleUrl: string;
   trash: DatedEntry[];
   recycling: DatedEntry[];
   bulk: BulkWindow[];
@@ -76,6 +78,7 @@ function validate(data: ScheduleFile): ScheduleFile {
   if (data.startYear !== undefined && (typeof data.startYear !== 'number' || data.startYear > data.year)) {
     fail('"startYear" must be a number no later than "year"');
   }
+  if (!data.holidayScheduleUrl) fail('"holidayScheduleUrl" is missing');
   checkDates(data.trash, 'trash', data);
   checkDates(data.recycling, 'recycling', data);
 

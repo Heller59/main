@@ -59,6 +59,7 @@ export interface Strings {
     decreaseDays: string;
     about: string;
     regularTrashDay: string;
+    holidaySchedule: string;
     bulkPickupZone: string;
     recyclingWebSite: string;
     recyclingWebSiteValue: string;
@@ -148,6 +149,7 @@ const en: Strings = {
     decreaseDays: 'Decrease days',
     about: 'About',
     regularTrashDay: 'Regular trash day',
+    holidaySchedule: 'Holiday schedule',
     bulkPickupZone: 'Bulk pickup zone',
     recyclingWebSite: 'Recycling Web Site',
     recyclingWebSiteValue: 'Burlington County Recycling',
@@ -242,6 +244,7 @@ const es: Strings = {
     decreaseDays: 'Disminuir días',
     about: 'Acerca de',
     regularTrashDay: 'Día regular de basura',
+    holidaySchedule: 'Calendario de días festivos',
     bulkPickupZone: 'Zona de recolección de voluminosos',
     recyclingWebSite: 'Sitio web de reciclaje',
     recyclingWebSiteValue: 'Burlington County Recycling',
