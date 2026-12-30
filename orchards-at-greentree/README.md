@@ -140,10 +140,10 @@ screen naming the problem rather than a white screen.
 
 ### 3. Bump the version and ship
 
-In `app.json`, raise the user-facing version:
+In `app.json`, raise the user-facing version (`2027.1.0`, then `2027.1.1` for the next update):
 
 ```jsonc
-"version": "2027.1.0",        // both platforms
+"version": "2027.1.1",        // both platforms
 ```
 
 You don't need to touch the iOS `buildNumber` or the Android `versionCode`.
